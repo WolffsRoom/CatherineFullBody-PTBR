@@ -1,4 +1,4 @@
-{"versao":1,"atualizado":"2026-12-09T19:56:19.425Z","por":"Wolff","total":18699,"itens":{
+{"versao":1,"atualizado":"2026-12-09T19:56:28.863Z","por":"Wolff","total":18699,"itens":{
 "base:event/e001/011/m000.bmd:MSG_000:0:0":{"st":"corrigir","g":"event_m","auto":1,"s":"Sugestão: Humm... Um vinho encorpado é o melhor.\nMotivo: Interjeição em inglês; usar a forma em português."},
 "base:event/e001/011/m000.bmd:MSG_001:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e001/011/m000.bmd:MSG_002:0:0":{"st":"ok","g":"event_m","auto":1},
@@ -2803,7 +2803,7 @@
 "base:event/e052/020/m000.bmd:MSG_011:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e052/020/m000.bmd:MSG_012:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e052/020/m000.bmd:MSG_013:0:0":{"st":"ok","g":"event_m","auto":1},
-"base:event/e052/020/m000.bmd:MSG_014:0:0":{"st":"corrigir","g":"event_m","auto":1,"s":"Sugestão: Humm...\nMotivo: Interjeição em inglês; usar a forma em português."},
+"base:event/e052/020/m000.bmd:MSG_014:0:0":{"st":"ok","g":"event_m","s":"Sugestão: Humm...\nMotivo: Interjeição em inglês; usar a forma em português.","por":"Wolff","em":"2026-12-09T19:56:23.292Z"},
 "base:event/e052/020/m000.bmd:MSG_015:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e052/020/m000.bmd:MSG_016:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e052/020/m000.bmd:MSG_017:0:0":{"st":"ok","g":"event_m","auto":1},
