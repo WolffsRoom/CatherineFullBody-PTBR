@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catherine Full Body · Revisão PT-BR (PS Vita)</title>
+<title>Catherine: Full Body · Revisão PT-BR (PS Vita)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,8 +12,8 @@
   <div class="marca">
     <span class="coracao">♥</span>
     <div>
-      <h1>Catherine Full Body <em>Revisão PT-BR · PS Vita</em></h1>
-      <p class="sub">Vita JPN &nbsp;|&nbsp; Switch PT-BR (PKG) &nbsp;|&nbsp; PS4 English (rePatch Vita) &nbsp;|&nbsp; <b>Vita PT-BR</b></p>
+      <h1>Catherine: Full Body <em>Revisão PT-BR · PS Vita</em></h1>
+      <p class="sub">Vita JPN · Switch PT-BR (PKG) · PS4 English (rePatch) · <b>Vita PT-BR</b></p>
     </div>
   </div>
   <nav class="abas">
@@ -21,30 +22,41 @@
     <button data-aba="ajuda">Como revisar</button>
   </nav>
   <div class="progresso" id="progresso"></div>
+  <div class="conta">
+    <span id="modo" class="modo leitura">Somente leitura</span>
+    <button id="sync" class="sync" hidden></button>
+    <button id="entrar" class="entrar">Entrar</button>
+  </div>
 </header>
+
+<div id="aviso" class="aviso" hidden></div>
 
 <main>
   <section id="aba-textos" class="aba ativa">
-    <aside class="lado">
+    <aside class="lado" id="lado">
       <div class="lado-tit">Seções</div>
       <ul id="grupos"></ul>
-      <div class="lado-tit">Minha revisão</div>
+      <div class="lado-tit">Revisão</div>
       <div class="acoes-rev">
-        <button id="exportar">Exportar revisão (CSV)</button>
-        <label class="btn-arquivo">Importar (JSON)<input type="file" id="importar" accept=".json"></label>
-        <button id="exportar-json" class="sec">Backup (JSON)</button>
+        <button id="exportar" class="sec">Exportar (CSV)</button>
+        <button id="exportar-json" class="sec">Exportar (JSON)</button>
+        <label class="btn-arquivo so-editor" hidden>Importar (JSON)<input type="file" id="importar" accept=".json"></label>
       </div>
       <p class="nota" id="nota-rev"></p>
     </aside>
     <div class="conteudo">
       <div class="barra">
-        <input id="busca" type="search" placeholder="Buscar em qualquer coluna (texto, arquivo, rótulo)…">
+        <div class="linha-busca">
+          <button id="menu" class="menu" title="Seções">☰</button>
+          <input id="busca" type="search" placeholder="Buscar em qualquer coluna (texto, arquivo, rótulo)…">
+        </div>
         <div class="filtros" id="filtros"></div>
         <div class="opcoes">
           <label><input type="checkbox" id="col-j" checked> JPN</label>
           <label><input type="checkbox" id="col-s" checked> Switch</label>
           <label><input type="checkbox" id="col-e" checked> PS4 EN</label>
           <label><input type="checkbox" id="mostrar-cod"> Códigos de controle</label>
+          <span class="contador" id="contador"></span>
         </div>
       </div>
       <div class="cab-colunas" id="cab-colunas"></div>
@@ -55,20 +67,28 @@
   </section>
 
   <section id="aba-graficos" class="aba">
-    <div class="barra">
-      <div class="filtros" id="filtros-g"></div>
-    </div>
+    <div class="barra"><div class="filtros" id="filtros-g"></div></div>
     <div id="grade-g" class="grade-g"></div>
   </section>
 
   <section id="aba-ajuda" class="aba texto-ajuda">
     <h2>Como revisar</h2>
     <ol>
-      <li>Escolha uma seção à esquerda. Cada cartão é uma página de texto do jogo, nas quatro versões lado a lado.</li>
-      <li>A coluna <b>Vita PT-BR</b> é o que está na build atual. Compare com o <b>PS4 English</b> (base do rePatch) e com o <b>Switch PT-BR</b> (de onde boa parte veio).</li>
-      <li>Marque <b>OK</b> ou <b>Revisar</b>; se quiser, escreva a sugestão no campo. Tudo fica salvo neste navegador.</li>
-      <li>Ao terminar, use <b>Exportar revisão (CSV)</b> e envie o arquivo; ele traz o identificador de cada página para aplicar no jogo.</li>
+      <li>Escolha uma seção. Cada cartão é uma página de texto do jogo, nas quatro versões lado a lado.</li>
+      <li>A coluna <b>Vita PT-BR</b> é o texto da build atual. Compare com o <b>PS4 English</b> (base do rePatch) e com o <b>Switch PT-BR</b> (de onde boa parte veio). Palavras diferentes do Switch aparecem destacadas.</li>
+      <li>Quem tem acesso de edição marca cada página como <b>OK</b>, <b>Corrigir</b> ou <b>Dúvida</b> e pode escrever a sugestão. As marcações vão para o repositório no GitHub.</li>
+      <li>Sem acesso de edição, o site mostra a revisão já publicada. Para sugerir algo, abra uma <a href="https://github.com/WolffsRoom/CatherineFullBody-PTBR/issues">Issue</a> com o identificador da página (aparece no topo do cartão).</li>
     </ol>
+
+    <h3>Acesso de edição (token)</h3>
+    <ol>
+      <li>Crie um <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">token fine-grained</a> no GitHub.</li>
+      <li>Em <b>Repository access</b>, escolha <i>Only select repositories</i> → <code>WolffsRoom/CatherineFullBody-PTBR</code>.</li>
+      <li>Em <b>Permissions → Repository permissions</b>, dê <b>Contents: Read and write</b>.</li>
+      <li>Clique em <b>Entrar</b> no topo e cole o token. Ele fica só neste navegador e é enviado apenas para <code>api.github.com</code>.</li>
+      <li>As marcações são enviadas sozinhas depois de alguns segundos, ou pelo botão <b>Sincronizar</b>. Cada envio vira um commit em <code>docs/revisao/revisao.json</code>.</li>
+    </ol>
+
     <h3>Etiquetas</h3>
     <ul class="leg">
       <li><span class="tag f-igual_en">igual ao EN</span> texto idêntico ao inglês (talvez não traduzido; nomes e interjeições são normais).</li>
@@ -80,12 +100,27 @@
     </ul>
     <h3>Convenções do Vita</h3>
     <ul>
-      <li>No jogo, espaço é gravado como <code>_</code> (a fonte desenha vazio). O site mostra espaços normais.</li>
+      <li>No jogo, o espaço é gravado como <code>_</code> (a fonte desenha vazio). O site mostra espaços normais.</li>
       <li>No minigame Rapunzel a fonte só tem letras sem acento: o texto PT é em maiúsculas sem acentos.</li>
-      <li>Nomes de quem fala aparecem em destaque acima do texto.</li>
+      <li>O nome de quem fala aparece em destaque acima do texto.</li>
     </ul>
   </section>
 </main>
+
+<dialog id="dlg-token">
+  <form method="dialog" class="dlg">
+    <h3>Entrar como editor</h3>
+    <p>Cole um token do GitHub com permissão <b>Contents: Read and write</b> no repositório <code>WolffsRoom/CatherineFullBody-PTBR</code>. Veja <a href="#" id="ver-ajuda">como criar</a>.</p>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
+    <label class="lembrar"><input type="checkbox" id="lembrar"> Lembrar neste navegador</label>
+    <p class="erro" id="erro-token"></p>
+    <div class="dlg-acoes">
+      <button value="cancelar" class="sec">Cancelar</button>
+      <button id="confirmar-token" value="ok">Entrar</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="app.js"></script>
 </body>
 </html>
