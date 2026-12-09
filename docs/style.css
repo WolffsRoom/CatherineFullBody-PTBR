@@ -1,3 +1,4 @@
+@font-face{font-family:"CatherineJogo";src:url("assets/catherine.woff2") format("woff2");font-display:swap}
 :root{
   --bg:#110b11;--pn:#1a121a;--pn2:#231823;--pn3:#2d1f2d;--ln:#3a2a39;--tx:#f1e7ed;--mt:#a8939f;
   --rosa:#ff2e88;--rosa2:#ff7ab6;--vinho:#6e1239;
@@ -11,7 +12,7 @@ code{background:var(--pn3);padding:1px 5px;border-radius:4px;font-size:12px}
 button{font:inherit}
 
 /* topo */
-.topo{position:sticky;top:0;z-index:20;height:var(--h-topo);background:linear-gradient(90deg,#1b0a15f2,#2b0e21f2 60%,#1b0a15f2);backdrop-filter:blur(6px);border-bottom:2px solid var(--vinho);padding:0 18px;display:flex;align-items:center;gap:18px}
+.topo{position:sticky;top:0;z-index:20;height:var(--h-topo);background:linear-gradient(90deg,#1b0a15f5 0%,#2b0e21e0 45%,#1b0a15f5 100%),url(assets/coracoes.jpg) center/420px repeat;backdrop-filter:blur(6px);border-bottom:2px solid var(--vinho);padding:0 18px;display:flex;align-items:center;gap:18px}
 .marca{display:flex;gap:12px;align-items:center;min-width:0;flex:1}
 .coracao{font-size:30px;color:var(--rosa);text-shadow:0 0 14px #ff2e8899;animation:pulsa 2.4s ease-in-out infinite}
 @keyframes pulsa{50%{transform:scale(1.08)}}
@@ -149,3 +150,23 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(2px)}
   .grade-g{grid-template-columns:1fr}
 }
 @media (max-width:900px){h1{white-space:normal;font-size:16px}h1 em{display:block;margin:0;font-size:13px}}
+
+/* assets do jogo */
+.logo{height:50px;width:auto;filter:drop-shadow(0 2px 8px #ff2e8866)}
+h1{font-size:16px}
+.fonte-jogo .col.pt,.fonte-jogo .col .fal{font-family:"CatherineJogo",system-ui,sans-serif;letter-spacing:.2px}
+.fonte-jogo .col.pt{font-size:15px}
+.lado{background:linear-gradient(#170f17f2,#170f17f8),url(assets/coracoes.jpg) center/330px repeat}
+.rodape-lado{display:flex;gap:10px;align-items:center;margin:18px 4px 0;padding-top:12px;border-top:1px solid var(--ln);font-size:11.5px;color:var(--mt)}
+.rodape-lado img{width:46px;height:46px;border-radius:10px;box-shadow:0 2px 10px #0008}
+.rodape-lado b{color:var(--tx)}
+.carregando{display:flex;flex-direction:column;align-items:center;gap:10px}
+.carregando img{width:180px;opacity:.85;animation:pulsa 1.6s ease-in-out infinite}
+.capa{position:relative;border-radius:14px;overflow:hidden;margin:0 0 18px;border:1px solid var(--vinho);max-height:300px}
+.capa>img{width:100%;height:300px;object-fit:cover;object-position:70% 30%;display:block;filter:saturate(1.05)}
+.capa-txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 24px;background:linear-gradient(90deg,#1a0612e6,#1a061240 60%,transparent)}
+.capa-txt img{width:220px;filter:drop-shadow(0 3px 10px #0009)}
+.capa-txt p{margin:0;text-shadow:0 2px 8px #000c;font-family:"CatherineJogo",system-ui;font-size:17px}
+.dlg-arte{display:block;width:calc(100% + 40px);margin:-18px -20px 12px;height:130px;object-fit:cover;object-position:50% 20%}
+.cab-colunas div:last-child::before{content:"♥ ";color:var(--rosa)}
+@media (max-width:900px){.logo{height:38px}}

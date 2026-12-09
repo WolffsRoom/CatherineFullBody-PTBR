@@ -187,7 +187,7 @@ function chips(){
 }
 async function abrir(g){
   GRUPO=g;$$('#grupos li').forEach(li=>li.classList.toggle('ativo',li.dataset.g===g));
-  $('#lista').innerHTML='<p class="carregando">Carregando…</p>';
+  $('#lista').innerHTML='<div class="carregando"><img src="assets/logo.png" alt=""><span>Carregando…</span></div>';
   DADOS=await carregar(g);FILTRO='todos';chips();cabecalho();aplicarFiltro();
   history.replaceState(null,'','#'+g);document.body.classList.remove('menu-aberto');
 }
@@ -253,6 +253,8 @@ async function init(){
   $('#filtros').onclick=e=>{const c=e.target.closest('.chip');if(c){FILTRO=c.dataset.f;chips();aplicarFiltro();}};
   $('#filtros-g').onclick=e=>{const c=e.target.closest('.chip');if(c){FG=c.dataset.f;graficos();}};
   let t;$('#busca').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{BUSCA=e.target.value.trim();aplicarFiltro();},200);};
+  $('#fonte-jogo').checked=localStorage.getItem('cfb_fonte')!=='0';document.body.classList.toggle('fonte-jogo',$('#fonte-jogo').checked);
+  $('#fonte-jogo').onchange=e=>{document.body.classList.toggle('fonte-jogo',e.target.checked);localStorage.setItem('cfb_fonte',e.target.checked?'1':'0');};
   ['#col-j','#col-s','#col-e','#mostrar-cod'].forEach(s=>$(s).onchange=()=>{cabecalho();redesenhar();});
   $('#mais').onclick=mostrar;
   $('#lista').addEventListener('click',e=>{const id=e.target.closest('.id');if(id){navigator.clipboard?.writeText(id.closest('[data-id]').dataset.id);aviso('Identificador copiado.','ok',1500);}});

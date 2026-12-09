@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catherine: Full Body · Revisão PT-BR (PS Vita)</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="Catherine: Full Body · Revisão PT-BR (PS Vita)">
+<meta property="og:image" content="assets/capa.jpg">
+<meta name="theme-color" content="#2b0e21">
+<link rel="preload" href="assets/catherine.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topo">
   <div class="marca">
-    <span class="coracao">♥</span>
+    <img class="logo" src="assets/logo.png" alt="Catherine: Full Body">
     <div>
-      <h1>Catherine: Full Body <em>Revisão PT-BR · PS Vita</em></h1>
+      <h1>Revisão PT-BR <em>PS Vita · PCSG01179</em></h1>
       <p class="sub">Vita JPN · Switch PT-BR (PKG) · PS4 English (rePatch) · <b>Vita PT-BR</b></p>
     </div>
   </div>
@@ -43,6 +48,7 @@
         <label class="btn-arquivo so-editor" hidden>Importar (JSON)<input type="file" id="importar" accept=".json"></label>
       </div>
       <p class="nota" id="nota-rev"></p>
+      <div class="rodape-lado"><img src="assets/icon.png" alt=""><div><b>Catherine: Full Body</b><br>PCSG01179 · PS Vita<br><a href="https://github.com/WolffsRoom/CatherineFullBody-PTBR">Repositório</a></div></div>
     </aside>
     <div class="conteudo">
       <div class="barra">
@@ -56,6 +62,7 @@
           <label><input type="checkbox" id="col-s" checked> Switch</label>
           <label><input type="checkbox" id="col-e" checked> PS4 EN</label>
           <label><input type="checkbox" id="mostrar-cod"> Códigos de controle</label>
+          <label title="Mostra o Vita PT-BR com a fonte do jogo"><input type="checkbox" id="fonte-jogo" checked> Fonte do jogo</label>
           <span class="contador" id="contador"></span>
         </div>
       </div>
@@ -72,6 +79,7 @@
   </section>
 
   <section id="aba-ajuda" class="aba texto-ajuda">
+    <div class="capa"><img src="assets/capa.jpg" alt=""><div class="capa-txt"><p>Revisão da tradução PT-BR para PS Vita</p></div></div>
     <h2>Como revisar</h2>
     <ol>
       <li>Escolha uma seção. Cada cartão é uma página de texto do jogo, nas quatro versões lado a lado.</li>
@@ -109,6 +117,7 @@
 
 <dialog id="dlg-token">
   <form method="dialog" class="dlg">
+    <img class="dlg-arte" src="assets/trio.jpg" alt="">
     <h3>Entrar como editor</h3>
     <p>Cole um token do GitHub com permissão <b>Contents: Read and write</b> no repositório <code>WolffsRoom/CatherineFullBody-PTBR</code>. Veja <a href="#" id="ver-ajuda">como criar</a>.</p>
     <input id="token" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
