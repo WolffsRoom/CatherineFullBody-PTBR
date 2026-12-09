@@ -24,7 +24,7 @@
 
 ## Conteúdo
 
-[Sobre](#sobre-o-projeto) · [Detalhes](#detalhes) · [Revisão](#revisão-colaborativa) · [Progresso](#progresso) · [O que foi feito](#o-que-foi-feito) · [Instalação](#instalação) · [Problemas conhecidos](#problemas-conhecidos) · [Ferramentas](#ferramentas-usadas) · [Créditos](#créditos)
+[Sobre](#sobre-o-projeto) · [Detalhes](#detalhes) · [Revisão](#revisão-colaborativa) · [Progresso](#progresso) · [O que foi feito](#o-que-foi-feito) · [Instalação](#instalação) · [Problemas conhecidos](#problemas-conhecidos) · [Ferramentas](#ferramentas-usadas) · [Créditos](#créditos) · [Aviso sobre IA](#aviso-sobre-ia)
 
 ## Sobre o projeto
 
@@ -187,6 +187,12 @@ Apoie os criadores comprando o jogo original.
 
 - **Wolff's Room**: adaptação para o Vita, tradução dos textos novos, gráficos, ferramentas, site de revisão, testes e empacotamento.
 - **Comunidade de homebrew do PS Vita**: ferramentas, documentação e suporte (NoNpDrm, rePatch, VitaShell, Vita3K).
+
+## Aviso sobre IA
+
+Ferramentas de inteligência artificial foram usadas como apoio no desenvolvimento deste port.
+
+A IA contribuiu com a análise dos formatos, a escrita dos scripts de conversão e build, o site de revisão, a recriação dos gráficos e esta documentação. **Os textos que vêm da versão de Switch são da Traduções PKG. Os textos novos (celular, banco de dados, Rapunzel, rede, legendas e gráficos) foram traduzidos com apoio da IA** e estão em revisão no site. As decisões, a integração, os testes e a publicação são de responsabilidade de Wolff's Room.
 
 ## Aviso legal
 
