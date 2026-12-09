@@ -178,8 +178,12 @@ h1{font-size:16px}
 .painel h2 small{font-family:system-ui;font-size:11.5px;color:var(--mt);margin-left:8px;font-weight:400;letter-spacing:0}
 .painel h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mt);margin:16px 0 8px}
 .heroi{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--vinho);min-height:330px;background:radial-gradient(800px 400px at 20% 0%,#4a0d33,transparent),#1a0613;box-shadow:0 14px 50px #0008}
-.heroi::before{content:"";position:absolute;right:0;top:0;bottom:0;width:62%;background:url(assets/heroi.jpg) right center/auto 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
-.heroi::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 40%,transparent 40%,#0005);pointer-events:none}
+.heroi::before{content:"";position:absolute;right:0;top:0;bottom:0;aspect-ratio:575/544;max-width:70%;background:
+  linear-gradient(90deg,#1a0613 0%,#1a0613e6 8%,#1a061399 22%,#1a061333 40%,transparent 55%),
+  linear-gradient(0deg,#1a0613 0%,#1a061388 8%,transparent 24%),
+  linear-gradient(180deg,#1a061399 0%,transparent 10%),
+  linear-gradient(270deg,#1a061388 0%,transparent 6%),
+  url(assets/heroi.jpg) right center/cover no-repeat}
 .heroi-txt{position:relative;z-index:1;padding:24px 28px;max-width:720px}
 .heroi-logo{width:250px;filter:drop-shadow(0 4px 14px #ff2e8866)}
 .heroi-sub{margin:6px 0 16px;font-family:"CatherineJogo",system-ui;font-size:17px}
@@ -261,7 +265,7 @@ h1{font-size:16px}
 @media (max-width:1000px){.duas{grid-template-columns:1fr}}
 @media (max-width:700px){
   #aba-inicio.ativa{padding:12px 10px 30px}
-  .heroi::before{width:100%;opacity:.35;-webkit-mask-image:none;mask-image:none}
+  .heroi::before{max-width:none;left:0;aspect-ratio:auto;opacity:.4;background:linear-gradient(0deg,#1a0613 0%,transparent 35%),linear-gradient(180deg,#1a0613 0%,transparent 25%),url(assets/heroi.jpg) center 15%/cover no-repeat}
   .heroi-txt{padding:18px}.heroi-logo{width:190px}
   .aneis{gap:8px;justify-content:space-between}.anel,.anel svg,.anel-txt{width:96px}.anel svg,.anel-txt{height:96px}.anel-txt b{font-size:22px}
   .andar{grid-template-columns:22px 1fr 38px}.nome-andar{grid-column:2/4;grid-row:2;font-size:11.5px}
