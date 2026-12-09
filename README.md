@@ -59,8 +59,9 @@ O **[site de revisão](https://wolffsroom.github.io/CatherineFullBody-PTBR/)** (
 
 - **18.983 páginas** de texto em 15 grupos: eventos, Stray Sheep, celular, banco de dados, ajuda dos puzzles, Rapunzel, legendas dos vídeos, mensagens de rede e outros.
 - Filtros por grupo, arquivo, origem do texto (Switch ou nova) e alertas automáticos (inglês restante, linhas longas, tokens).
-- Marcação de cada página como **OK**, **corrigir** ou **dúvida**, com sugestão de texto. A revisão fica salva no navegador.
-- Exportação em **CSV** ou **JSON**. Para enviar uma revisão, exporte o arquivo e anexe numa [Issue](https://github.com/WolffsRoom/CatherineFullBody-PTBR/issues).
+- **Leitura aberta:** qualquer pessoa vê o texto e a revisão publicada (OK, corrigir, dúvida e sugestões), mas não altera nada.
+- **Edição com token:** quem informa um token do GitHub com escrita no repositório marca cada página e escreve sugestões. As marcações viram commits em [`docs/revisao/revisao.json`](docs/revisao/revisao.json). O passo a passo do token está na aba **Como revisar** do site.
+- Exportação da revisão em **CSV** ou **JSON**. Para sugerir algo sem acesso de edição, abra uma [Issue](https://github.com/WolffsRoom/CatherineFullBody-PTBR/issues) com o identificador da página.
 - Aba **Gráficos**: as 107 imagens com texto, original em inglês ao lado da versão PT-BR.
 
 ## Progresso
