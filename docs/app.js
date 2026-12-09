@@ -111,7 +111,7 @@ function estadoConta(){
 function aplicarModo(){
   document.body.classList.toggle('modo-editor',editor());
   $$('.so-editor').forEach(x=>x.hidden=!editor());
-  estadoConta();progresso();if(GRUPO)redesenhar();if($('#aba-graficos').classList.contains('ativa'))graficos();
+  estadoConta();progresso();if(GRUPO)redesenhar();if(IDX&&$('#aba-inicio').classList.contains('ativa'))painel();if($('#aba-graficos').classList.contains('ativa'))graficos();
 }
 
 /* ---------- textos ---------- */
@@ -262,7 +262,8 @@ async function init(){
   $('#exportar').onclick=()=>exportar('csv');$('#exportar-json').onclick=()=>exportar('json');
   $('#importar').onchange=async e=>{const f=e.target.files[0];if(!f||!editor())return;const d=JSON.parse(await f.text());importar(d);e.target.value='';};
   $('#menu').onclick=()=>document.body.classList.toggle('menu-aberto');
-  $$('.abas button').forEach(b=>b.onclick=()=>{$$('.abas button').forEach(x=>x.classList.toggle('ativa',x===b));$$('.aba').forEach(a=>a.classList.toggle('ativa',a.id==='aba-'+b.dataset.aba));if(b.dataset.aba==='graficos')graficos();});
+  $$('.abas button').forEach(b=>b.onclick=()=>irAba(b.dataset.aba));
+  $('#painel').onclick=e=>{const g=e.target.closest('[data-g]');if(g){irAba('textos');abrir(g.dataset.g);return;}if(e.target.closest('.ver-g,.faixa-g figure'))irAba('graficos');};
   $('#ver-ajuda').onclick=e=>{e.preventDefault();$('#dlg-token').close();$('[data-aba="ajuda"]').click();};
   $('#entrar').onclick=()=>{if(editor()){if(nPend()&&!confirm(`Há ${nPend()} alteração(ões) não enviada(s). Sair mesmo assim? Elas continuam guardadas neste navegador.`))return;sair();return;}
     $('#erro-token').textContent='';$('#token').value='';$('#dlg-token').showModal();};
@@ -276,7 +277,112 @@ async function init(){
   window.addEventListener('beforeunload',e=>{if(editor()&&nPend()){e.preventDefault();e.returnValue='';}});
   if(tk){try{await entrar(tk,!!localStorage.getItem(K_TOKEN));}catch{sair();aviso('O token salvo não é mais válido. Entre novamente.','erro');}}
   aplicarModo();
-  const h=location.hash.slice(1);abrir(IDX.grupos.some(g=>g.g===h)?h:IDX.grupos[0].g);
+  const h=location.hash.slice(1);
+  if(IDX.grupos.some(g=>g.g===h)){irAba('textos');abrir(h);}else{abrir(IDX.grupos[0].g).then(()=>history.replaceState(null,'',location.pathname));painel();}
+}
+
+/* ---------- painel inicial ---------- */
+let STATUS=null;
+const fmtN=n=>Number(n).toLocaleString('pt-BR');
+function pct(a,b){return b?100*a/b:0;}
+function anel(p,rot,cor,sub){const r=52,c=2*Math.PI*r,o=c*(1-Math.min(p,100)/100);
+  return `<div class="anel"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${r}" class="trilho"/><circle cx="65" cy="65" r="${r}" class="valor" style="stroke:${cor};stroke-dasharray:${c};stroke-dashoffset:${o}"/></svg>
+    <div class="anel-txt"><b>${p.toFixed(p<10&&p>0?1:0)}%</b><span>${rot}</span></div><small>${sub}</small></div>`;}
+function revisaoPorGrupo(){
+  const por={},st={ok:0,corrigir:0,duvida:0},rec=[],quem={};
+  for(const [id,v0] of Object.entries(REMOTO.itens)){const v=v0;if(!v.st&&!v.s)continue;
+    if(v.st){st[v.st]=(st[v.st]||0)+1;if(!id.startsWith('g:'))por[v.g]=(por[v.g]||0)+1;}
+    rec.push([id,v]);if(v.por)quem[v.por]=(quem[v.por]||0)+1;}
+  rec.sort((a,b)=>(b[1].em||'').localeCompare(a[1].em||''));
+  return {por,st,rec:rec.slice(0,8),quem};
+}
+function irAba(n){$$('.abas button').forEach(x=>x.classList.toggle('ativa',x.dataset.aba===n));$$('.aba').forEach(a=>a.classList.toggle('ativa',a.id==='aba-'+n));
+  if(n==='graficos')graficos();if(n==='inicio')painel();window.scrollTo(0,0);}
+async function painel(){
+  if(!STATUS){try{STATUS=await (await fetch('data/status.json?t='+Date.now())).json();}catch{STATUS={etapas:[],testes:[]};}}
+  const G=IDX.grupos,tot=G.reduce((a,g)=>a+g.n,0);
+  const o={switch:0,nova:0,en:0,outro:0};G.forEach(g=>{for(const [k,v] of Object.entries(g.origem||{}))o[k in o&&k?k:'outro']+=v;});
+  const trad=o.switch+o.nova,R=revisaoPorGrupo(),rev=R.st.ok+R.st.corrigir+R.st.duvida-Object.keys(REMOTO.itens).filter(i=>i.startsWith('g:')&&REMOTO.itens[i].st).length;
+  const GF=IDX.graficos,gfeitos=GF.filter(g=>g.status==='feito');
+  const pr=pct(rev,tot),pt=pct(trad,tot),pg=pct(gfeitos.length,GF.length);
+  const geral=(pt*0.5+pg*0.2+pr*0.3);
+  // torre: andares de baixo (primeiro grupo) para cima
+  const andares=[...G].map((g,i)=>{const r=R.por[g.g]||0,tr=(g.origem?.switch||0)+(g.origem?.nova||0);
+    return `<div class="andar" data-g="${g.g}" title="${esc(g.nome)}: ${fmtN(r)} de ${fmtN(g.n)} revisadas">
+      <span class="n-andar">${String(i+1).padStart(2,'0')}</span>
+      <div class="blocos"><i class="b-trad" style="width:${pct(tr,g.n)}%"></i><i class="b-rev" style="width:${pct(r,g.n)}%"></i></div>
+      <span class="nome-andar">${esc(g.nome)}</span><span class="pc-andar">${pct(r,g.n).toFixed(0)}%</span></div>`;}).reverse().join('');
+  const altura=Math.max(4,Math.min(96,pr));
+  const est={feito:'✓',andamento:'◐',pendente:'○'};
+  $('#painel').innerHTML=`
+  <section class="heroi">
+    <div class="heroi-txt">
+      <img src="assets/logo.png" alt="Catherine: Full Body" class="heroi-logo">
+      <p class="heroi-sub">Tradução PT-BR para PS Vita · <b>${esc(STATUS.build||'')}</b></p>
+      <div class="aneis">
+        ${anel(pt,'traduzido','var(--rosa)',`${fmtN(trad)} de ${fmtN(tot)} páginas`)}
+        ${anel(pr,'revisado','var(--ok)',`${fmtN(rev)} páginas`)}
+        ${anel(pg,'gráficos','var(--duvida)',`${gfeitos.length} de ${GF.length} imagens`)}
+      </div>
+      <div class="geral"><span>Progresso geral</span><div class="barra-geral"><i style="width:${geral}%"></i></div><b>${geral.toFixed(0)}%</b></div>
+      <p class="nota-geral">Média ponderada: tradução 50% · revisão 30% · gráficos 20%.</p>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card"><span class="ic">♥</span><b>${fmtN(tot)}</b><span>páginas de texto</span></div>
+    <div class="card c-sw"><span class="ic">⇄</span><b>${fmtN(o.switch)}</b><span>vindas do Switch</span></div>
+    <div class="card c-nv"><span class="ic">✎</span><b>${fmtN(o.nova)}</b><span>novas ou ajustadas para o Vita</span></div>
+    <div class="card c-en"><span class="ic">!</span><b>${fmtN(o.en)}</b><span>ainda iguais ao inglês</span></div>
+    <div class="card c-ok"><span class="ic">✓</span><b>${fmtN(R.st.ok)}</b><span>marcadas OK</span></div>
+    <div class="card c-co"><span class="ic">✗</span><b>${fmtN(R.st.corrigir)}</b><span>para corrigir</span></div>
+    <div class="card c-du"><span class="ic">?</span><b>${fmtN(R.st.duvida)}</b><span>com dúvida</span></div>
+  </section>
+
+  <div class="duas">
+    <section class="quadro torre-q">
+      <h2>A Torre da Revisão <small>cada andar é uma seção; suba até o topo</small></h2>
+      <div class="torre">
+        <div class="topo-torre">★ TOPO ★</div>
+        ${andares}
+        <div class="base-torre"></div>
+      </div>
+      <div class="leg-torre"><span><i class="b-trad"></i>traduzido</span><span><i class="b-rev"></i>revisado</span><span class="dica">Clique num andar para abrir a seção.</span></div>
+    </section>
+
+    <div class="coluna">
+      <section class="quadro">
+        <h2>Etapas <small>${esc(STATUS.atualizado?new Date(STATUS.atualizado+'T12:00').toLocaleDateString('pt-BR'):'')}</small></h2>
+        <ul class="etapas">${(STATUS.etapas||[]).map(e=>`<li class="e-${e.estado}"><span>${est[e.estado]||'○'}</span>${esc(e.nome)}</li>`).join('')}</ul>
+        <h3>Testes</h3>
+        <ul class="testes">${(STATUS.testes||[]).map(t=>`<li><b>${esc(t.build)}</b> · ${esc(t.onde)}<br><span>${esc(t.resultado)}</span></li>`).join('')}</ul>
+      </section>
+      <section class="quadro">
+        <h2>Últimas revisões</h2>
+        ${R.rec.length?`<ul class="recentes">${R.rec.map(([id,v])=>`<li><span class="selo s-${v.st||'x'}">${ST[v.st]||'Nota'}</span><code>${esc(id.replace(/^g:/,'gráfico: ').split(':').slice(0,2).join(':'))}</code><span class="q">${esc(v.por||'')} · ${quando(v.em)}</span>${v.s?`<div class="sug">${esc(v.s)}</div>`:''}</li>`).join('')}</ul>`
+          :'<p class="vazio-p">Nenhuma revisão publicada ainda. Assim que alguém marcar páginas, elas aparecem aqui.</p>'}
+        ${Object.keys(R.quem).length?`<div class="revisores">${Object.entries(R.quem).sort((a,b)=>b[1]-a[1]).map(([q,n])=>`<span>🐑 ${esc(q)} <b>${n}</b></span>`).join('')}</div>`:''}
+      </section>
+    </div>
+  </div>
+
+  <section class="quadro">
+    <h2>Gráficos traduzidos <small>${gfeitos.length} de ${GF.length}</small></h2>
+    <div class="faixa-g">${gfeitos.map(g=>`<figure data-cat="${esc(g.categoria)}" title="${esc(g.descricao)}"><img loading="lazy" src="graficos/${g.categoria}/${g.alvo_ptbr}" alt=""><figcaption>${esc(g.descricao)}</figcaption></figure>`).join('')}</div>
+    <button class="sec ver-g">Ver todos os gráficos →</button>
+  </section>
+
+  <section class="quadro">
+    <h2>Seções</h2>
+    <table class="tab-sec"><thead><tr><th>Seção</th><th>Páginas</th><th>Origem do texto</th><th>Revisão</th><th>Alertas</th></tr></thead><tbody>
+    ${G.map(g=>{const og=g.origem||{},r=R.por[g.g]||0,al=Object.values(g.flags||{}).reduce((a,b)=>a+b,0);
+      return `<tr data-g="${g.g}"><td>${esc(g.nome)}</td><td>${fmtN(g.n)}</td>
+      <td><div class="pilha" title="Switch ${og.switch||0} · nova ${og.nova||0} · igual EN ${og.en||0}"><i class="p-sw" style="width:${pct(og.switch||0,g.n)}%"></i><i class="p-nv" style="width:${pct(og.nova||0,g.n)}%"></i><i class="p-en" style="width:${pct(og.en||0,g.n)}%"></i></div></td>
+      <td><div class="pilha"><i class="p-ok" style="width:${pct(r,g.n)}%"></i></div><small>${pct(r,g.n).toFixed(0)}%</small></td><td>${al?'⚠ '+al:'—'}</td></tr>`;}).join('')}
+    </tbody></table>
+    <div class="leg-torre"><span><i class="p-sw"></i>do Switch</span><span><i class="p-nv"></i>nova/ajustada</span><span><i class="p-en"></i>igual ao inglês</span><span><i class="p-ok"></i>revisado</span></div>
+  </section>
+  <p class="rodape-painel">Projeto de fã, sem vínculo com a Atlus ou a SEGA. Arte, logo e fonte são do jogo original. <a href="https://github.com/WolffsRoom/CatherineFullBody-PTBR">Repositório</a> · Wolff's Room</p>`;
 }
 function importar(d){let n=0;
   for(const [id,v] of Object.entries(d)){if(!v||(!v.st&&!v.s))continue;const st=v.st==='revisar'?'corrigir':v.st;

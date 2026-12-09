@@ -1,0 +1,18 @@
+{
+  "build": "v0.12 experimental",
+  "atualizado": "2026-12-09",
+  "etapas": [
+    {"nome": "Diálogos e eventos (Switch → Vita)", "estado": "feito"},
+    {"nome": "Nomes dos falantes", "estado": "feito"},
+    {"nome": "Celular, banco de dados, Rapunzel e rede", "estado": "feito"},
+    {"nome": "Legendas dos vídeos", "estado": "feito"},
+    {"nome": "Gráficos com texto", "estado": "andamento"},
+    {"nome": "Revisão dos textos", "estado": "andamento"},
+    {"nome": "Mensagens de rede do eboot.bin", "estado": "pendente"},
+    {"nome": "Teste completo no PS Vita", "estado": "pendente"}
+  ],
+  "testes": [
+    {"build": "v0.11", "onde": "PS Vita físico", "resultado": "Tela inicial e textos OK"},
+    {"build": "v0.12", "onde": "—", "resultado": "Ainda não testada no aparelho"}
+  ]
+}

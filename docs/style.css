@@ -170,3 +170,100 @@ h1{font-size:16px}
 .dlg-arte{display:block;width:calc(100% + 40px);margin:-18px -20px 12px;height:130px;object-fit:cover;object-position:50% 20%}
 .cab-colunas div:last-child::before{content:"♥ ";color:var(--rosa)}
 @media (max-width:900px){.logo{height:38px}}
+
+/* ---------- painel inicial ---------- */
+#aba-inicio.ativa{display:block;padding:18px 22px 40px}
+.painel{max-width:1320px;margin:0 auto}
+.painel h2{font-size:15px;margin:0 0 12px;letter-spacing:.4px;color:var(--rosa2);font-family:"CatherineJogo",system-ui}
+.painel h2 small{font-family:system-ui;font-size:11.5px;color:var(--mt);margin-left:8px;font-weight:400;letter-spacing:0}
+.painel h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mt);margin:16px 0 8px}
+.heroi{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--vinho);min-height:330px;background:radial-gradient(800px 400px at 20% 0%,#4a0d33,transparent),#1a0613;box-shadow:0 14px 50px #0008}
+.heroi::before{content:"";position:absolute;right:0;top:0;bottom:0;width:62%;background:url(assets/heroi.jpg) right center/auto 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.heroi::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 40%,transparent 40%,#0005);pointer-events:none}
+.heroi-txt{position:relative;z-index:1;padding:24px 28px;max-width:720px}
+.heroi-logo{width:250px;filter:drop-shadow(0 4px 14px #ff2e8866)}
+.heroi-sub{margin:6px 0 16px;font-family:"CatherineJogo",system-ui;font-size:17px}
+.heroi-sub b{color:var(--rosa2);font-weight:400}
+.aneis{display:flex;gap:22px;flex-wrap:wrap}
+.anel{position:relative;width:130px;text-align:center}
+.anel svg{width:130px;height:130px;transform:rotate(-90deg)}
+.anel circle{fill:none;stroke-width:11}
+.anel .trilho{stroke:#ffffff1a}.anel .valor{stroke-linecap:round;transition:stroke-dashoffset 1.2s ease;filter:drop-shadow(0 0 6px currentColor)}
+.anel-txt{position:absolute;top:0;left:0;width:130px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.anel-txt b{font:400 30px "CatherineJogo",system-ui;line-height:1}
+.anel-txt span{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:#ffd9ea}
+.anel small{display:block;font-size:11.5px;color:var(--mt);margin-top:4px}
+.geral{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px}
+.barra-geral{flex:1;height:12px;border-radius:7px;background:#ffffff1a;overflow:hidden;box-shadow:inset 0 1px 3px #0008}
+.barra-geral i{display:block;height:100%;background:linear-gradient(90deg,var(--vinho),var(--rosa),#ffc2dd);border-radius:7px;transition:width 1.2s}
+.geral b{font:400 22px "CatherineJogo",system-ui}
+.nota-geral{font-size:11px;color:var(--mt);margin:4px 0 0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.card{background:linear-gradient(160deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card b{font:400 26px "CatherineJogo",system-ui;line-height:1.15}
+.card span:last-child{font-size:12px;color:var(--mt)}
+.card .ic{position:absolute;right:10px;top:6px;font-size:26px;opacity:.18}
+.card.c-sw b{color:#3ecf8e}.card.c-nv b{color:#ffd166}.card.c-en b{color:#ff6b6b}.card.c-ok b{color:var(--ok)}.card.c-co b{color:var(--corrigir)}.card.c-du b{color:var(--duvida)}
+.quadro{background:#1a121aeb;border:1px solid var(--ln);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.duas{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.coluna .quadro:last-child{margin-bottom:0}
+
+/* torre */
+.torre{position:relative;padding:4px 8px 0;background:linear-gradient(#1a0612b3,#1a0612d9),url(assets/coracoes.jpg) center/300px;border-radius:10px;border:1px solid #ffffff0d}
+.topo-torre{text-align:center;font:400 14px "CatherineJogo",system-ui;color:#ffd166;letter-spacing:3px;padding:6px 0 8px;text-shadow:0 0 10px #ffd16699}
+.andar{display:grid;grid-template-columns:26px 1fr 190px 42px;gap:8px;align-items:center;padding:3px 6px;margin:3px 0;border-radius:6px;cursor:pointer;background:#10080ecc;border:1px solid #ffffff10}
+.andar:hover{border-color:var(--rosa2);background:#2a0c1fdd}
+.n-andar{font:400 12px "CatherineJogo",system-ui;color:var(--mt)}
+.blocos{position:relative;height:16px;border-radius:3px;background:repeating-linear-gradient(90deg,#3a2a39 0 22px,#2f222f 22px 24px);overflow:hidden;box-shadow:inset 0 -2px 0 #0006}
+.blocos i{position:absolute;left:0;top:0;bottom:0;display:block}
+.b-trad{background:repeating-linear-gradient(90deg,#ff2e8866 0 22px,#ff2e8833 22px 24px)}
+.b-rev{background:repeating-linear-gradient(90deg,#3ecf8e 0 22px,#2aa06c 22px 24px);box-shadow:0 0 8px #3ecf8e88}
+.nome-andar{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-andar{font:400 13px "CatherineJogo",system-ui;text-align:right;color:var(--ok)}
+.base-torre{height:10px;margin:6px -8px 0;background:linear-gradient(#3a2a39,#1a121a);border-radius:0 0 10px 10px}
+.leg-torre{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--mt);margin-top:10px;align-items:center}
+.leg-torre i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.leg-torre .dica{margin-left:auto}
+
+.etapas,.testes,.recentes{list-style:none;margin:0;padding:0}
+.etapas li{display:flex;gap:10px;align-items:center;padding:5px 0;border-bottom:1px dashed #ffffff12;font-size:13px}
+.etapas li span{width:20px;text-align:center;font-size:15px}
+.e-feito span{color:var(--ok)}.e-andamento span{color:var(--corrigir)}.e-pendente{color:var(--mt)}
+.testes li{font-size:12.5px;padding:4px 0}.testes li span{color:var(--mt)}
+.recentes li{padding:7px 0;border-bottom:1px solid #ffffff0f;font-size:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.recentes code{font-size:11px}.recentes .q{margin-left:auto;color:var(--mt);font-size:11px}
+.recentes .sug{flex-basis:100%;font-size:12.5px}
+.s-x{background:#ffffff14;color:var(--mt)}
+.vazio-p{color:var(--mt);font-size:13px;margin:0}
+.revisores{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.revisores span{background:var(--pn2);border:1px solid var(--ln);border-radius:14px;padding:2px 10px;font-size:12px}
+
+.faixa-g{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.faixa-g figure{flex:none;width:190px;margin:0;scroll-snap-align:start;cursor:pointer;background:repeating-conic-gradient(#2a2028 0 25%,#1f171e 0 50%) 0 0/14px 14px;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.faixa-g figure:hover{border-color:var(--rosa2)}
+.faixa-g img{width:100%;height:130px;object-fit:contain;display:block;padding:6px}
+.faixa-g figcaption{font-size:11px;padding:5px 8px;background:var(--pn2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mt)}
+.ver-g{margin-top:8px;padding:6px 14px;border-radius:8px;border:1px solid var(--rosa);background:none;color:var(--rosa2);cursor:pointer}
+
+.tab-sec{width:100%;border-collapse:collapse;font-size:13px}
+.tab-sec th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mt);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--ln)}
+.tab-sec td{padding:7px 8px;border-bottom:1px solid #ffffff0b}
+.tab-sec tr[data-g]{cursor:pointer}.tab-sec tr[data-g]:hover td{background:#2a0c1f88}
+.tab-sec td:nth-child(3){width:30%}.tab-sec td:nth-child(4){width:20%;white-space:nowrap}
+.tab-sec td small{color:var(--mt);margin-left:6px}
+.pilha{display:inline-flex;width:100%;height:10px;border-radius:5px;background:#ffffff12;overflow:hidden;vertical-align:middle}
+.tab-sec td:nth-child(4) .pilha{width:calc(100% - 44px)}
+.pilha i{display:block;height:100%}
+.p-sw{background:#3ecf8e}.p-nv{background:#ffd166}.p-en{background:#ff6b6b}.p-ok{background:var(--ok)}
+.rodape-painel{text-align:center;font-size:11.5px;color:var(--mt);margin-top:20px}
+
+@media (max-width:1000px){.duas{grid-template-columns:1fr}}
+@media (max-width:700px){
+  #aba-inicio.ativa{padding:12px 10px 30px}
+  .heroi::before{width:100%;opacity:.35;-webkit-mask-image:none;mask-image:none}
+  .heroi-txt{padding:18px}.heroi-logo{width:190px}
+  .aneis{gap:8px;justify-content:space-between}.anel,.anel svg,.anel-txt{width:96px}.anel svg,.anel-txt{height:96px}.anel-txt b{font-size:22px}
+  .andar{grid-template-columns:22px 1fr 38px}.nome-andar{grid-column:2/4;grid-row:2;font-size:11.5px}
+  .tab-sec th:nth-child(5),.tab-sec td:nth-child(5){display:none}
+}
