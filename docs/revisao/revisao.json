@@ -1,5 +1,5 @@
-{"versao":1,"atualizado":"2026-12-09T19:56:28.863Z","por":"Wolff","total":18699,"itens":{
-"base:event/e001/011/m000.bmd:MSG_000:0:0":{"st":"corrigir","g":"event_m","auto":1,"s":"Sugestão: Humm... Um vinho encorpado é o melhor.\nMotivo: Interjeição em inglês; usar a forma em português."},
+{"versao":1,"atualizado":"2026-12-09T19:57:01.889Z","por":"Wolff","total":18699,"itens":{
+"base:event/e001/011/m000.bmd:MSG_000:0:0":{"st":"corrigir","g":"event_m","s":"Sugestão: Humm... Um vinho encorpado é o melhor.\nMotivo: Interjeição em inglês; usar a forma em português.","por":"Wolff","em":"2026-12-09T19:56:54.849Z"},
 "base:event/e001/011/m000.bmd:MSG_001:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e001/011/m000.bmd:MSG_002:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e001/011/m000.bmd:MSG_003:0:0":{"st":"ok","g":"event_m","auto":1},
