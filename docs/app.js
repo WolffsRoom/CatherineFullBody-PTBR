@@ -29,7 +29,7 @@ function salvarPend(){localStorage.setItem(K_PEND,JSON.stringify(PEND));estadoCo
 /* revisão efetiva = pendente local (editor) sobre a publicada */
 function rv(id){if(editor()&&id in PEND)return PEND[id].del?{}:PEND[id];return REMOTO.itens[id]||{};}
 function marcar(id,g,muda){
-  const atual={...rv(id)};Object.assign(atual,muda);
+  const atual={...rv(id)};delete atual.auto;Object.assign(atual,muda);
   if(!atual.st&&!(atual.s||'').trim()){PEND[id]={del:true};}
   else{atual.g=g;atual.por=USUARIO;atual.em=new Date().toISOString();PEND[id]=atual;}
   const r=REMOTO.itens[id];
@@ -139,10 +139,10 @@ function blocoRev(id,v){
   if(editor()){
     return `<div class="rev">${Object.entries(ST).map(([k,n])=>`<button class="b-st b-${k} ${v.st===k?'on':''}" data-st="${k}">${n}</button>`).join('')}
       <textarea placeholder="Sugestão ou comentário (opcional)">${esc(v.s||'')}</textarea>
-      ${v.por?`<span class="quem">${esc(v.por)} · ${quando(v.em)}</span>`:''}${id in PEND?'<span class="pend" title="Ainda não enviado">●</span>':''}</div>`;
+      ${v.auto?'<span class="quem auto" title="Marcação feita pela pré-revisão automática; confirme ou altere">pré-revisão automática</span>':v.por?`<span class="quem">${esc(v.por)} · ${quando(v.em)}</span>`:''}${id in PEND?'<span class="pend" title="Ainda não enviado">●</span>':''}</div>`;
   }
   if(!v.st&&!v.s)return '';
-  return `<div class="rev leitura">${v.st?`<span class="selo s-${v.st}">${ST[v.st]}</span>`:''}${v.s?`<div class="sug">${esc(v.s)}</div>`:''}<span class="quem">${esc(v.por||'')}${v.em?' · '+quando(v.em):''}</span></div>`;
+  return `<div class="rev leitura">${v.st?`<span class="selo s-${v.st}">${ST[v.st]}</span>`:''}${v.s?`<div class="sug">${esc(v.s)}</div>`:''}<span class="quem${v.auto?' auto':''}">${v.auto?'pré-revisão automática':esc(v.por||'')+(v.em?' · '+quando(v.em):'')}</span></div>`;
 }
 function cartao(r){
   const c=cols(),cod=$('#mostrar-cod').checked,v=rv(r.id);
@@ -161,6 +161,8 @@ function passa(r){
     if(FILTRO.startsWith('o:')){if(r.o!==FILTRO.slice(2))return false;}
     else if(FILTRO==='m:sem'){if(v.st)return false;}
     else if(FILTRO==='m:sug'){if(!(v.s||'').trim())return false;}
+    else if(FILTRO==='m:auto'){if(!v.auto)return false;}
+    else if(FILTRO==='m:humano'){if(!v.st||v.auto)return false;}
     else if(FILTRO.startsWith('m:')){if(v.st!==FILTRO.slice(2))return false;}
     else if(FILTRO==='alerta'){if(!r.f.length)return false;}
     else if(!r.f.includes(FILTRO))return false;
@@ -177,12 +179,12 @@ function mostrar(){const fatia=FILTRADOS.slice(MOSTRADOS,MOSTRADOS+80);MOSTRADOS
 function fimLista(){$('#mais').hidden=MOSTRADOS>=FILTRADOS.length;$('#vazio').hidden=FILTRADOS.length>0;
   $('#mais').textContent=`Carregar mais (${(FILTRADOS.length-MOSTRADOS).toLocaleString('pt-BR')} restantes)`;}
 function chips(){
-  const fc={},oc={},sc={ok:0,corrigir:0,duvida:0};let sem=0,sug=0;
-  DADOS.forEach(r=>{r.f.forEach(f=>fc[f]=(fc[f]||0)+1);if(r.o)oc[r.o]=(oc[r.o]||0)+1;const v=rv(r.id);if(v.st)sc[v.st]++;else sem++;if((v.s||'').trim())sug++;});
+  const fc={},oc={},sc={ok:0,corrigir:0,duvida:0};let sem=0,sug=0,au=0,hu=0;
+  DADOS.forEach(r=>{r.f.forEach(f=>fc[f]=(fc[f]||0)+1);if(r.o)oc[r.o]=(oc[r.o]||0)+1;const v=rv(r.id);if(v.st)sc[v.st]++;else sem++;if((v.s||'').trim())sug++;if(v.auto)au++;else if(v.st)hu++;});
   const L=[['todos','Todos',DADOS.length],['alerta','Com alerta',DADOS.filter(r=>r.f.length).length]]
     .concat(Object.keys(FL).filter(f=>fc[f]).map(f=>[f,FL[f],fc[f]]))
     .concat(Object.keys(OR).filter(o=>oc[o]).map(o=>['o:'+o,OR[o],oc[o]]))
-    .concat([['m:sem','Sem revisão',sem],['m:ok','OK',sc.ok],['m:corrigir','Corrigir',sc.corrigir],['m:duvida','Dúvida',sc.duvida],['m:sug','Com sugestão',sug]]);
+    .concat([['m:sem','Sem revisão',sem],['m:ok','OK',sc.ok],['m:corrigir','Corrigir',sc.corrigir],['m:duvida','Dúvida',sc.duvida],['m:sug','Com sugestão',sug],['m:humano','Revisado por pessoa',hu],['m:auto','Pré-revisão automática',au]]);
   $('#filtros').innerHTML=L.map(([k,n,c],i)=>`${k==='m:sem'?'<span class="sep"></span>':''}<span class="chip ${k===FILTRO?'ativo':''} ${k.startsWith('m:')?'c-'+k.slice(2):''}" data-f="${k}">${n}<span class="c">${c.toLocaleString('pt-BR')}</span></span>`).join('');
 }
 async function abrir(g){
@@ -313,12 +315,12 @@ function anel(p,rot,cor,sub){const r=52,c=2*Math.PI*r,o=c*(1-Math.min(p,100)/100
   return `<div class="anel"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${r}" class="trilho"/><circle cx="65" cy="65" r="${r}" class="valor" style="stroke:${cor};stroke-dasharray:${c};stroke-dashoffset:${o}"/></svg>
     <div class="anel-txt"><b>${p.toFixed(p<10&&p>0?1:0)}%</b><span>${rot}</span></div><small>${sub}</small></div>`;}
 function revisaoPorGrupo(){
-  const por={},st={ok:0,corrigir:0,duvida:0},rec=[],quem={};
+  const por={},st={ok:0,corrigir:0,duvida:0},rec=[],quem={};let au=0;
   for(const [id,v0] of Object.entries(REMOTO.itens)){const v=v0;if(!v.st&&!v.s)continue;
     if(v.st){st[v.st]=(st[v.st]||0)+1;if(!id.startsWith('g:'))por[v.g]=(por[v.g]||0)+1;}
-    rec.push([id,v]);if(v.por)quem[v.por]=(quem[v.por]||0)+1;}
+    if(!v.auto){rec.push([id,v]);if(v.por)quem[v.por]=(quem[v.por]||0)+1;}else au++;}
   rec.sort((a,b)=>(b[1].em||'').localeCompare(a[1].em||''));
-  return {por,st,rec:rec.slice(0,8),quem};
+  return {por,st,rec:rec.slice(0,8),quem,au};
 }
 function irAba(n){$$('.abas button').forEach(x=>x.classList.toggle('ativa',x.dataset.aba===n));$$('.aba').forEach(a=>a.classList.toggle('ativa',a.id==='aba-'+n));
   if(n==='graficos')graficos();if(n==='inicio')painel();window.scrollTo(0,0);}
@@ -345,7 +347,7 @@ async function painel(){
       <p class="heroi-sub">Tradução PT-BR para PS Vita · <b>${esc(STATUS.build||'')}</b></p>
       <div class="aneis">
         ${anel(pt,'traduzido','var(--rosa)',`${fmtN(trad)} de ${fmtN(tot)} páginas`)}
-        ${anel(pr,'revisado','var(--ok)',`${fmtN(rev)} páginas`)}
+        ${anel(pr,'revisado','var(--ok)',`${fmtN(rev)} páginas${R.au?` · ${fmtN(R.au)} automáticas`:''}`)}
         ${anel(pg,'gráficos','var(--duvida)',`${gfeitos.length} de ${GF.length} imagens`)}
       </div>
       <div class="geral"><span>Progresso geral</span><div class="barra-geral"><i style="width:${geral}%"></i></div><b>${geral.toFixed(0)}%</b></div>
@@ -358,6 +360,7 @@ async function painel(){
     <div class="card c-sw"><span class="ic">⇄</span><b>${fmtN(o.switch)}</b><span>vindas do Switch</span></div>
     <div class="card c-nv"><span class="ic">✎</span><b>${fmtN(o.nova)}</b><span>novas ou ajustadas para o Vita</span></div>
     <div class="card c-en"><span class="ic">!</span><b>${fmtN(o.en)}</b><span>ainda iguais ao inglês</span></div>
+    <div class="card c-au"><span class="ic">⚙</span><b>${fmtN(R.au)}</b><span>pré-revisadas automaticamente</span></div>
     <div class="card c-ok"><span class="ic">✓</span><b>${fmtN(R.st.ok)}</b><span>marcadas OK</span></div>
     <div class="card c-co"><span class="ic">✗</span><b>${fmtN(R.st.corrigir)}</b><span>para corrigir</span></div>
     <div class="card c-du"><span class="ic">?</span><b>${fmtN(R.st.duvida)}</b><span>com dúvida</span></div>
@@ -384,7 +387,7 @@ async function painel(){
       <section class="quadro">
         <h2>Últimas revisões</h2>
         ${R.rec.length?`<ul class="recentes">${R.rec.map(([id,v])=>`<li><span class="selo s-${v.st||'x'}">${ST[v.st]||'Nota'}</span><code>${esc(id.replace(/^g:/,'gráfico: ').split(':').slice(0,2).join(':'))}</code><span class="q">${esc(v.por||'')} · ${quando(v.em)}</span>${v.s?`<div class="sug">${esc(v.s)}</div>`:''}</li>`).join('')}</ul>`
-          :'<p class="vazio-p">Nenhuma revisão publicada ainda. Assim que alguém marcar páginas, elas aparecem aqui.</p>'}
+          :'<p class="vazio-p">Nenhuma revisão feita por pessoas ainda. Assim que alguém marcar páginas, elas aparecem aqui.</p>'}
         ${Object.keys(R.quem).length?`<div class="revisores">${Object.entries(R.quem).sort((a,b)=>b[1]-a[1]).map(([q,n])=>`<span>🐑 ${esc(q)} <b>${n}</b></span>`).join('')}</div>`:''}
       </section>
     </div>
