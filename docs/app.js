@@ -222,14 +222,33 @@ function graficos(){
   const conta=k=>G.filter(g=>k==='todos'||g.status===k||g.categoria===k).length;
   $('#filtros-g').innerHTML=[['todos','Todos'],['feito','Feitos'],['pendente','Pendentes']].concat(cats.map(c=>[c,c.replace(/^\d+_/,'').replace(/_/g,' ')]))
     .map(([k,n])=>`<span class="chip ${k===FG?'ativo':''}" data-f="${k}">${esc(n)}<span class="c">${conta(k)}</span></span>`).join('');
-  $('#grade-g').innerHTML=G.filter(g=>FG==='todos'||g.status===FG||g.categoria===FG).map(g=>{
+  LISTA_G=G.filter(g=>FG==='todos'||g.status===FG||g.categoria===FG);
+  $('#grade-g').innerHTML=LISTA_G.map((g,i)=>{
     const id='g:'+g.alvo_ptbr,v=rv(id);
-    return `<article class="cg ${v.st?'st-'+v.st:''}" data-id="${esc(id)}"><div class="imgs">
-      <figure><span class="rot">EN</span><a href="graficos/${g.categoria}/${g.imagem_en}" target="_blank"><img loading="lazy" src="graficos/${g.categoria}/${g.imagem_en}" alt=""></a></figure>
-      <figure><span class="rot pt">PT-BR</span>${g.status==='feito'?`<a href="graficos/${g.categoria}/${g.alvo_ptbr}" target="_blank"><img loading="lazy" src="graficos/${g.categoria}/${g.alvo_ptbr}" alt=""></a>`:'<span class="st-pendente">pendente</span>'}</figure></div>
+    return `<article class="cg ${v.st?'st-'+v.st:''}" data-id="${esc(id)}"><div class="imgs" data-i="${i}" title="Abrir preview">
+      <figure><span class="rot">EN</span><img loading="lazy" src="graficos/${g.categoria}/${g.imagem_en}" alt=""></figure>
+      <figure><span class="rot pt">PT-BR</span>${g.status==='feito'?`<img loading="lazy" src="graficos/${g.categoria}/${g.alvo_ptbr}" alt="">`:'<span class="st-pendente">pendente</span>'}</figure><span class="lupa">⤢</span></div>
       <div class="inf"><b>${esc(g.descricao)}</b><span class="st-${g.status}">${g.status}</span><br>${esc(g.cpk)} · <code>${esc(g.caminho)}</code><br>${esc(g.dentro_de)} · ${esc(g.tamanho)} · ${esc(g.formato)}</div>
       ${g.status==='feito'?blocoRev(id,v):''}</article>`;}).join('');
 }
+/* ---------- preview de gráficos ---------- */
+let LISTA_G=[],LB={lista:[],i:0,modo:'lado',zoom:false};
+function abrirPreview(lista,i){LB.lista=lista;LB.i=i;if(LB.lista[i].status!=='feito'&&LB.modo!=='en')LB.modo='lado';$('#lb').hidden=false;document.body.classList.add('lb-aberto');lbDesenhar();}
+function fecharPreview(){$('#lb').hidden=true;document.body.classList.remove('lb-aberto');}
+function lbDesenhar(){
+  const g=LB.lista[LB.i],feito=g.status==='feito';
+  const en=`graficos/${g.categoria}/${g.imagem_en}`,pt=feito?`graficos/${g.categoria}/${g.alvo_ptbr}`:null;
+  const fig=(src,rot,cls)=>`<figure class="${cls}"><span class="rot ${cls}">${rot}</span>${src?`<img src="${src}" alt="">`:'<span class="st-pendente">PT-BR pendente</span>'}</figure>`;
+  let h='';
+  if(LB.modo==='lado')h=fig(en,'EN','en')+fig(pt,'PT-BR','pt');else if(LB.modo==='en')h=fig(en,'EN','en');else h=fig(pt,'PT-BR','pt');
+  const c=$('#lb-corpo');c.className='lb-corpo m-'+LB.modo+(LB.zoom?' real':'');c.innerHTML=h;
+  $('#lb-tit').textContent=g.descricao;$('#lb-pos').textContent=`${LB.i+1} / ${LB.lista.length}`;
+  $$('.lb-modos [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===LB.modo));$('#lb-zoom').classList.toggle('on',LB.zoom);
+  $('#lb-abrir').href=pt||en;
+  const v=rv('g:'+g.alvo_ptbr);
+  $('#lb-inf').innerHTML=`<span class="st-${g.status}">${g.status}</span> · ${esc(g.cpk)} · <code>${esc(g.caminho)}</code> · ${esc(g.dentro_de)} · ${esc(g.tamanho)} · ${esc(g.formato)}${v.st?` · <span class="selo s-${v.st}">${ST[v.st]}</span>`:''}${v.s?` <i>${esc(v.s)}</i>`:''}`;
+}
+function lbIr(d){LB.i=(LB.i+d+LB.lista.length)%LB.lista.length;lbDesenhar();}
 
 /* ---------- eventos ---------- */
 function ligarRev(cont,grupoDe){
@@ -263,7 +282,12 @@ async function init(){
   $('#importar').onchange=async e=>{const f=e.target.files[0];if(!f||!editor())return;const d=JSON.parse(await f.text());importar(d);e.target.value='';};
   $('#menu').onclick=()=>document.body.classList.toggle('menu-aberto');
   $$('.abas button').forEach(b=>b.onclick=()=>irAba(b.dataset.aba));
-  $('#painel').onclick=e=>{const g=e.target.closest('[data-g]');if(g){irAba('textos');abrir(g.dataset.g);return;}if(e.target.closest('.ver-g,.faixa-g figure'))irAba('graficos');};
+  $('#painel').onclick=e=>{const g=e.target.closest('[data-g]');if(g){irAba('textos');abrir(g.dataset.g);return;}const f=e.target.closest('.faixa-g figure');if(f){abrirPreview(IDX.graficos.filter(g=>g.status==='feito'),+f.dataset.i);return;}if(e.target.closest('.ver-g'))irAba('graficos');};
+  $('#grade-g').addEventListener('click',e=>{const im=e.target.closest('.imgs');if(im)abrirPreview(LISTA_G,+im.dataset.i);});
+  $('#lb-fechar').onclick=fecharPreview;$('.lb-nav.ant').onclick=()=>lbIr(-1);$('.lb-nav.prox').onclick=()=>lbIr(1);
+  $('#lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.id==='lb-corpo')fecharPreview();const m=e.target.closest('[data-m]');if(m){LB.modo=m.dataset.m;lbDesenhar();}});
+  $('#lb-zoom').onclick=()=>{LB.zoom=!LB.zoom;lbDesenhar();};
+  document.addEventListener('keydown',e=>{if($('#lb').hidden)return;const k=e.key;if(k==='Escape')fecharPreview();else if(k==='ArrowLeft')lbIr(-1);else if(k==='ArrowRight')lbIr(1);else if(k==='1'||k==='2'||k==='3'){LB.modo=['lado','en','pt'][+k-1];lbDesenhar();}else if(k==='z'||k==='Z'){LB.zoom=!LB.zoom;lbDesenhar();}});
   $('#ver-ajuda').onclick=e=>{e.preventDefault();$('#dlg-token').close();$('[data-aba="ajuda"]').click();};
   $('#entrar').onclick=()=>{if(editor()){if(nPend()&&!confirm(`Há ${nPend()} alteração(ões) não enviada(s). Sair mesmo assim? Elas continuam guardadas neste navegador.`))return;sair();return;}
     $('#erro-token').textContent='';$('#token').value='';$('#dlg-token').showModal();};
@@ -368,7 +392,7 @@ async function painel(){
 
   <section class="quadro">
     <h2>Gráficos traduzidos <small>${gfeitos.length} de ${GF.length}</small></h2>
-    <div class="faixa-g">${gfeitos.map(g=>`<figure data-cat="${esc(g.categoria)}" title="${esc(g.descricao)}"><img loading="lazy" src="graficos/${g.categoria}/${g.alvo_ptbr}" alt=""><figcaption>${esc(g.descricao)}</figcaption></figure>`).join('')}</div>
+    <div class="faixa-g">${gfeitos.map((g,i)=>`<figure data-i="${i}" data-cat="${esc(g.categoria)}" title="${esc(g.descricao)}"><img loading="lazy" src="graficos/${g.categoria}/${g.alvo_ptbr}" alt=""><figcaption>${esc(g.descricao)}</figcaption></figure>`).join('')}</div>
     <button class="sec ver-g">Ver todos os gráficos →</button>
   </section>
 

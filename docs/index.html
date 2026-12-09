@@ -10,6 +10,7 @@
 <meta property="og:image" content="assets/capa.jpg">
 <meta name="theme-color" content="#2b0e21">
 <link rel="preload" href="assets/catherine.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/numeros.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
   <div class="marca">
     <img class="logo" src="assets/logo.png" alt="Catherine: Full Body">
     <div>
-      <h1>Revisão PT-BR <em>PS Vita · PCSG01179</em></h1>
+      <h1>Revisão PT-BR</h1>
       <p class="sub">Vita JPN · Switch PT-BR (PKG) · PS4 English (rePatch) · <b>Vita PT-BR</b></p>
     </div>
   </div>
@@ -133,6 +134,20 @@
   </form>
 </dialog>
 
+<div id="lb" class="lb" hidden>
+  <div class="lb-barra">
+    <div class="lb-tit"><b id="lb-tit"></b><span id="lb-pos"></span></div>
+    <div class="lb-modos">
+      <button data-m="lado" title="Lado a lado (1)">Lado a lado</button><button data-m="en" title="Só inglês (2)">EN</button><button data-m="pt" title="Só PT-BR (3)">PT-BR</button>
+      <button id="lb-zoom" title="Tamanho real (Z)">1:1</button><a id="lb-abrir" target="_blank" title="Abrir imagem PT-BR em nova aba">↗</a>
+    </div>
+    <button id="lb-fechar" title="Fechar (Esc)">✕</button>
+  </div>
+  <button class="lb-nav ant" title="Anterior (←)">‹</button>
+  <div class="lb-corpo" id="lb-corpo"></div>
+  <button class="lb-nav prox" title="Próximo (→)">›</button>
+  <div class="lb-inf" id="lb-inf"></div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
