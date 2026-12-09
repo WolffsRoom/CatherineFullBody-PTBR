@@ -1,3 +1,7 @@
-{"versao":1,"atualizado":null,"por":null,"total":0,"itens":{
-
+{"versao":1,"atualizado":"2026-12-09T18:46:06.425Z","por":"WolffsRoom","total":5,"itens":{
+"base:event/e360/030/s000.bf:MSG_000:0:0":{"st":"ok","g":"event_s","por":"WolffsRoom","em":"2026-12-09T18:42:52.955Z"},
+"base:event/e360/030/s000.bf:MSG_001:0:0":{"st":"ok","g":"event_s","por":"WolffsRoom","em":"2026-12-09T18:42:57.804Z"},
+"base:event/e360/030/s000.bf:MSG_001:0:1":{"st":"ok","g":"event_s","por":"WolffsRoom","em":"2026-12-09T18:43:02.721Z"},
+"base:event/e360/030/s000.bf:MSG_002:0:0":{"st":"ok","g":"event_s","por":"WolffsRoom","em":"2026-12-09T18:43:10.609Z"},
+"base:event/e360/030/s000.bf:MSG_003:0:0":{"st":"ok","g":"event_s","por":"WolffsRoom","em":"2026-12-09T18:43:13.872Z"}
 }}
