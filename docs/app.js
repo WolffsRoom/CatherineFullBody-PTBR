@@ -8,6 +8,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const FL={igual_en:'igual ao EN',ingles:'inglês no PT',japones:'japonês',larga:'linha larga',codigos:'códigos'};
 const OR={switch:'do Switch',nova:'nova/editada',en:'igual EN'};
 const ST={ok:'OK',corrigir:'Corrigir',duvida:'Dúvida'};
+const APELIDO={WolffsRoom:'Wolff'};const nome=p=>APELIDO[p]||p;
 const K_TOKEN='cfb_token',K_PEND='cfb_pendentes_v2',K_ANTIGA='cfb_revisao_v1';
 
 let IDX=null,GRUPO=null,DADOS=[],FILTRADOS=[],MOSTRADOS=0,FILTRO='todos',BUSCA='';
@@ -31,7 +32,7 @@ function rv(id){if(editor()&&id in PEND)return PEND[id].del?{}:PEND[id];return R
 function marcar(id,g,muda){
   const atual={...rv(id)};delete atual.auto;Object.assign(atual,muda);
   if(!atual.st&&!(atual.s||'').trim()){PEND[id]={del:true};}
-  else{atual.g=g;atual.por=USUARIO;atual.em=new Date().toISOString();PEND[id]=atual;}
+  else{atual.g=g;atual.por=nome(USUARIO);atual.em=new Date().toISOString();PEND[id]=atual;}
   const r=REMOTO.itens[id];
   if(PEND[id].del&&!r)delete PEND[id];
   salvarPend();agendarSync();
@@ -69,8 +70,8 @@ async function sincronizar(){
     for(let t=0;t<4;t++){
       const {dados,sha}=await lerRemoto();
       for(const [id,v] of Object.entries(foto)){if(v.del)delete dados.itens[id];else dados.itens[id]=v;}
-      dados.atualizado=new Date().toISOString();dados.por=USUARIO;
-      const corpo={message:`Revisão: ${n} página${n>1?'s':''} (${USUARIO})`,content:b64enc(serializar(dados)),branch:REPO.ramo};
+      dados.atualizado=new Date().toISOString();dados.por=nome(USUARIO);
+      const corpo={message:`Revisão: ${n} página${n>1?'s':''} (${nome(USUARIO)})`,content:b64enc(serializar(dados)),branch:REPO.ramo};
       if(sha)corpo.sha=sha;
       const r=await fetch(`${API}/contents/${REPO.arq}`,{method:'PUT',headers:cab({'Content-Type':'application/json'}),body:JSON.stringify(corpo)});
       if(r.ok){const j=await r.json();REMOTO=dados;SHA=j.content.sha;
@@ -103,7 +104,7 @@ function sair(){TOKEN=null;USUARIO=null;sessionStorage.removeItem(K_TOKEN);local
 /* ---------- interface: conta ---------- */
 function estadoConta(){
   const m=$('#modo'),s=$('#sync'),e=$('#entrar');
-  if(editor()){m.textContent='Editor: '+USUARIO;m.className='modo editor';e.textContent='Sair';
+  if(editor()){m.textContent='Editor: '+nome(USUARIO);m.className='modo editor';e.textContent='Sair';
     const n=nPend();s.hidden=false;s.disabled=SYNCANDO||!n;s.className='sync'+(n?' pendente':'');
     s.textContent=SYNCANDO?'Sincronizando…':n?`Sincronizar (${n})`:'Sincronizado ✓';}
   else{m.textContent='Somente leitura';m.className='modo leitura';e.textContent='Entrar';s.hidden=true;}
@@ -139,10 +140,10 @@ function blocoRev(id,v){
   if(editor()){
     return `<div class="rev">${Object.entries(ST).map(([k,n])=>`<button class="b-st b-${k} ${v.st===k?'on':''}" data-st="${k}">${n}</button>`).join('')}
       <textarea placeholder="Sugestão ou comentário (opcional)">${esc(v.s||'')}</textarea>
-      ${v.auto?'<span class="quem auto" title="Marcação feita pela pré-revisão automática; confirme ou altere">pré-revisão automática</span>':v.por?`<span class="quem">${esc(v.por)} · ${quando(v.em)}</span>`:''}${id in PEND?'<span class="pend" title="Ainda não enviado">●</span>':''}</div>`;
+      ${v.auto?'<span class="quem auto" title="Marcação feita pela pré-revisão automática; confirme ou altere">pré-revisão automática</span>':v.por?`<span class="quem">${esc(nome(v.por))} · ${quando(v.em)}</span>`:''}${id in PEND?'<span class="pend" title="Ainda não enviado">●</span>':''}</div>`;
   }
   if(!v.st&&!v.s)return '';
-  return `<div class="rev leitura">${v.st?`<span class="selo s-${v.st}">${ST[v.st]}</span>`:''}${v.s?`<div class="sug">${esc(v.s)}</div>`:''}<span class="quem${v.auto?' auto':''}">${v.auto?'pré-revisão automática':esc(v.por||'')+(v.em?' · '+quando(v.em):'')}</span></div>`;
+  return `<div class="rev leitura">${v.st?`<span class="selo s-${v.st}">${ST[v.st]}</span>`:''}${v.s?`<div class="sug">${esc(v.s)}</div>`:''}<span class="quem${v.auto?' auto':''}">${v.auto?'pré-revisão automática':esc(nome(v.por||''))+(v.em?' · '+quando(v.em):'')}</span></div>`;
 }
 function cartao(r){
   const c=cols(),cod=$('#mostrar-cod').checked,v=rv(r.id);
@@ -203,7 +204,7 @@ function progresso(){
     <div class="bar"><i class="b-ok" style="width:${100*ok/tot}%"></i><i class="b-corrigir" style="width:${100*cor/tot}%"></i><i class="b-duvida" style="width:${100*duv/tot}%"></i></div>
     <div class="pl mini"><span class="t-ok">OK ${ok}</span><span class="t-corrigir">Corrigir ${cor}</span><span class="t-duvida">Dúvida ${duv}</span></div>`;
   $$('#grupos li').forEach(li=>{const g=IDX.grupos.find(x=>x.g===li.dataset.g);const f=porG[g.g]||0;li.querySelector('.gb i').style.width=(100*f/g.n)+'%';li.title=`${f} de ${g.n} revisadas`;});
-  $('#nota-rev').innerHTML=REMOTO.atualizado?`Última atualização no repositório: ${quando(REMOTO.atualizado)}${REMOTO.por?' por '+esc(REMOTO.por):''}.`:'Nenhuma revisão publicada ainda.';
+  $('#nota-rev').innerHTML=REMOTO.atualizado?`Última atualização no repositório: ${quando(REMOTO.atualizado)}${REMOTO.por?' por '+esc(nome(REMOTO.por)):''}.`:'Nenhuma revisão publicada ainda.';
 }
 function csv(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
 async function exportar(tipo){
@@ -295,7 +296,7 @@ async function init(){
     $('#erro-token').textContent='';$('#token').value='';$('#dlg-token').showModal();};
   $('#confirmar-token').onclick=async e=>{e.preventDefault();const tok=$('#token').value.trim();if(!tok)return;
     $('#confirmar-token').disabled=true;$('#erro-token').textContent='Verificando…';
-    try{await entrar(tok,$('#lembrar').checked);$('#dlg-token').close();aviso(`Entrou como <b>${esc(USUARIO)}</b>. As marcações serão enviadas ao repositório.`,'ok');}
+    try{await entrar(tok,$('#lembrar').checked);$('#dlg-token').close();aviso(`Entrou como <b>${esc(nome(USUARIO))}</b>. As marcações serão enviadas ao repositório.`,'ok');}
     catch(err){$('#erro-token').textContent=err.message;}finally{$('#confirmar-token').disabled=false;}};
   $('#sync').onclick=()=>{clearTimeout(tSync);sincronizar();};
   document.addEventListener('click',e=>{if(e.target.id==='imp-antiga'){const ant=lerJSON(K_ANTIGA,{});
@@ -318,7 +319,7 @@ function revisaoPorGrupo(){
   const por={},st={ok:0,corrigir:0,duvida:0},rec=[],quem={};let au=0;
   for(const [id,v0] of Object.entries(REMOTO.itens)){const v=v0;if(!v.st&&!v.s)continue;
     if(v.st){st[v.st]=(st[v.st]||0)+1;if(!id.startsWith('g:'))por[v.g]=(por[v.g]||0)+1;}
-    if(!v.auto){rec.push([id,v]);if(v.por)quem[v.por]=(quem[v.por]||0)+1;}else au++;}
+    if(!v.auto){rec.push([id,v]);if(v.por)quem[nome(v.por)]=(quem[nome(v.por)]||0)+1;}else au++;}
   rec.sort((a,b)=>(b[1].em||'').localeCompare(a[1].em||''));
   return {por,st,rec:rec.slice(0,8),quem,au};
 }
@@ -370,7 +371,7 @@ async function painel(){
     <section class="quadro torre-q">
       <h2>A Torre da Revisão <small>cada andar é uma seção; suba até o topo</small></h2>
       <div class="torre">
-        <div class="topo-torre">★ TOPO ★</div>
+        <div class="topo-torre">TOPO</div>
         ${andares}
         <div class="base-torre"></div>
       </div>
@@ -378,6 +379,12 @@ async function painel(){
     </section>
 
     <div class="coluna">
+      <section class="quadro sessoes">
+        <h2>Sessões finalizadas <small>vezes que o jogo foi zerado com a tradução</small></h2>
+        <div class="sess-topo"><b class="sess-n">${(STATUS.sessoes||[]).length}</b>
+          <span>${(STATUS.sessoes||[]).length?'sessões completas do início ao final':'Nenhuma ainda. A primeira sessão completa vai aparecer aqui.'}</span></div>
+        ${(STATUS.sessoes||[]).length?`<ul class="sess-lista">${STATUS.sessoes.map(s=>`<li><b>${esc(s.jogador||'')}</b> · ${esc(s.build||'')} · ${esc(s.onde||'')}${s.final?` · final: ${esc(s.final)}`:''}<span>${esc(s.data?new Date(s.data+'T12:00').toLocaleDateString('pt-BR'):'')}</span></li>`).join('')}</ul>`:''}
+      </section>
       <section class="quadro">
         <h2>Etapas <small>${esc(STATUS.atualizado?new Date(STATUS.atualizado+'T12:00').toLocaleDateString('pt-BR'):'')}</small></h2>
         <ul class="etapas">${(STATUS.etapas||[]).map(e=>`<li class="e-${e.estado}"><span>${est[e.estado]||'○'}</span>${esc(e.nome)}</li>`).join('')}</ul>
@@ -386,7 +393,7 @@ async function painel(){
       </section>
       <section class="quadro">
         <h2>Últimas revisões</h2>
-        ${R.rec.length?`<ul class="recentes">${R.rec.map(([id,v])=>`<li><span class="selo s-${v.st||'x'}">${ST[v.st]||'Nota'}</span><code>${esc(id.replace(/^g:/,'gráfico: ').split(':').slice(0,2).join(':'))}</code><span class="q">${esc(v.por||'')} · ${quando(v.em)}</span>${v.s?`<div class="sug">${esc(v.s)}</div>`:''}</li>`).join('')}</ul>`
+        ${R.rec.length?`<ul class="recentes">${R.rec.map(([id,v])=>`<li><span class="selo s-${v.st||'x'}">${ST[v.st]||'Nota'}</span><code>${esc(id.replace(/^g:/,'gráfico: ').split(':').slice(0,2).join(':'))}</code><span class="q">${esc(nome(v.por||''))} · ${quando(v.em)}</span>${v.s?`<div class="sug">${esc(v.s)}</div>`:''}</li>`).join('')}</ul>`
           :'<p class="vazio-p">Nenhuma revisão feita por pessoas ainda. Assim que alguém marcar páginas, elas aparecem aqui.</p>'}
         ${Object.keys(R.quem).length?`<div class="revisores">${Object.entries(R.quem).sort((a,b)=>b[1]-a[1]).map(([q,n])=>`<span>🐑 ${esc(q)} <b>${n}</b></span>`).join('')}</div>`:''}
       </section>

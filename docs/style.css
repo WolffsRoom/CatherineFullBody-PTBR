@@ -307,3 +307,8 @@ h1{font-size:16px}
 @media (max-width:700px){.lb{grid-template-columns:0 1fr 0}.lb-nav{display:none}.lb-corpo.m-lado{grid-template-columns:1fr;grid-auto-rows:1fr}.lb-modos button[data-m="lado"]{display:none}.lb-barra{flex-wrap:wrap}}
 
 .quem.auto{color:#c9a0ff;font-style:italic}.card.c-au b{color:#c9a0ff}
+
+.sess-topo{display:flex;align-items:center;gap:16px}
+.sess-n{font:400 64px/1 "Numeros","CatherineJogo",system-ui;color:#ffd166;text-shadow:0 3px 0 #0008,0 0 18px #ffd16655;min-width:60px;text-align:center}
+.sess-topo span{color:var(--mt);font-size:13px}
+.sess-lista{list-style:none;margin:10px 0 0;padding:0}.sess-lista li{font-size:12.5px;padding:5px 0;border-top:1px dashed #ffffff14;display:flex;gap:6px;flex-wrap:wrap}.sess-lista li span{margin-left:auto;color:var(--mt)}
