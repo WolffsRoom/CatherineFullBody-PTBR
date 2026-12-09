@@ -312,3 +312,25 @@ h1{font-size:16px}
 .sess-n{font:400 64px/1 "Numeros","CatherineJogo",system-ui;color:#ffd166;text-shadow:0 3px 0 #0008,0 0 18px #ffd16655;min-width:60px;text-align:center}
 .sess-topo span{color:var(--mt);font-size:13px}
 .sess-lista{list-style:none;margin:10px 0 0;padding:0}.sess-lista li{font-size:12.5px;padding:5px 0;border-top:1px dashed #ffffff14;display:flex;gap:6px;flex-wrap:wrap}.sess-lista li span{margin-left:auto;color:var(--mt)}
+
+/* edição do texto revisado */
+.rev{flex-direction:column;align-items:stretch}
+.rev-topo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rev .estado{font-size:11.5px;padding:1px 8px;border-radius:9px}
+.estado.ok{color:var(--ok);background:#3ecf8e1a}.estado.sug{color:#ffd166;background:#ffd1661a}
+.edit{margin-top:6px}
+.rev textarea.tx{width:100%;min-height:44px;height:auto;resize:vertical;font:15px/1.45 "CatherineJogo",system-ui;background:#25121f;border:1px solid var(--vinho);color:var(--tx);border-radius:7px;padding:7px 9px}
+.rev textarea.tx:focus{border-color:var(--rosa2);height:auto;outline:none;box-shadow:0 0 0 2px #ff2e8833}
+.edit-acoes{display:flex;gap:8px;align-items:center;margin-top:6px}
+.edit-acoes .salvar{background:var(--rosa);border:1px solid var(--rosa);color:#fff;border-radius:7px;padding:4px 14px;cursor:pointer;font-size:12.5px}
+.edit-acoes .salvar:hover{filter:brightness(1.1)}
+.edit-acoes .desfazer{background:none;border:1px solid var(--ln);color:var(--mt);border-radius:7px;padding:4px 10px;cursor:pointer;font-size:12px}
+.edit-acoes .dica{font-size:11px;color:var(--mt);margin-left:auto}
+.mot{font-size:11.5px;color:var(--mt);margin-top:5px;line-height:1.4;user-select:text}
+.mot b{color:#c9a9bb;font-weight:600}
+.rev.leitura .sug{margin-top:6px}
+.rot-sug{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--rosa2);margin-bottom:2px}
+.col.pt.editado{background:#1d2a20}
+.tag-rev{display:inline-block;margin-left:8px;font:600 10px system-ui;color:var(--ok);border:1px solid #3ecf8e66;border-radius:8px;padding:0 6px;vertical-align:middle}
+.ret{color:#ffd166}
+.rev textarea.com{width:100%}

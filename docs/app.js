@@ -31,7 +31,7 @@ function salvarPend(){localStorage.setItem(K_PEND,JSON.stringify(PEND));estadoCo
 function rv(id){if(editor()&&id in PEND)return PEND[id].del?{}:PEND[id];return REMOTO.itens[id]||{};}
 function marcar(id,g,muda){
   const atual={...rv(id)};delete atual.auto;Object.assign(atual,muda);
-  if(!atual.st&&!(atual.s||'').trim()){PEND[id]={del:true};}
+  if(!atual.st&&!(atual.s||'').trim()&&!atual.final&&!atual.sug){PEND[id]={del:true};}
   else{atual.g=g;atual.por=nome(USUARIO);atual.em=new Date().toISOString();PEND[id]=atual;}
   const r=REMOTO.itens[id];
   if(PEND[id].del&&!r)delete PEND[id];
@@ -126,6 +126,7 @@ function fmt(t,cod){
   h=h.replace(/^\n+|\n+$/g,'');
   return (fal?`<span class="fal">${esc(fal)}</span>`:'')+h;
 }
+function editavel(t){t=(t||'').replace(/\{D828\}.*?\{D829\}\n?/g,'').replace(/\{D829\}\{D828\}[^\n]*\n/,'');return t.replace(/\{[^}]*\}/g,'').replace(/_/g,' ').replace(/　/g,' ').replace(/^\n+|\n+$/g,'');}
 function limpo(t){return (t||'').replace(/\{[^}]*\}/g,'').replace(/[_　]/g,' ').replace(/\s+/g,' ').trim();}
 function diff(base,novo){
   const set=new Set(limpo(base).split(' ').map(w=>w.toLowerCase()));
@@ -136,39 +137,50 @@ function cols(){return {j:$('#col-j').checked,s:$('#col-s').checked,e:$('#col-e'
 function grid(){const c=cols();return `repeat(${1+c.j+c.s+c.e},minmax(0,1fr))`;}
 function cabecalho(){const c=cols(),h=[];if(c.j)h.push('Vita JPN');if(c.s)h.push('Switch PT-BR');if(c.e)h.push('PS4 English');h.push('Vita PT-BR');
   $('#cab-colunas').style.gridTemplateColumns=grid();$('#cab-colunas').innerHTML=h.map(x=>`<div>${x}</div>`).join('');}
-function blocoRev(id,v){
+function blocoRev(id,v,pt){
+  const quem=v.auto?'<span class="quem auto" title="Marcação feita pela pré-revisão automática; confirme ou altere">pré-revisão automática</span>'
+    :v.por?`<span class="quem">${v.ret?`<span class="ret">${esc(v.ret)}</span> · `:''}${esc(nome(v.por))} · ${quando(v.em)}</span>`:'';
+  const notas=(v.mot?`<div class="mot"><b>Motivo:</b> ${esc(v.mot)}</div>`:'')+(v.s?`<div class="mot"><b>Nota:</b> ${esc(v.s)}</div>`:'');
   if(editor()){
-    return `<div class="rev">${Object.entries(ST).map(([k,n])=>`<button class="b-st b-${k} ${v.st===k?'on':''}" data-st="${k}">${n}</button>`).join('')}
-      <textarea placeholder="Sugestão ou comentário (opcional)">${esc(v.s||'')}</textarea>
-      ${v.auto?'<span class="quem auto" title="Marcação feita pela pré-revisão automática; confirme ou altere">pré-revisão automática</span>':v.por?`<span class="quem">${esc(nome(v.por))} · ${quando(v.em)}</span>`:''}${id in PEND?'<span class="pend" title="Ainda não enviado">●</span>':''}</div>`;
+    const bts=Object.entries(ST).map(([k,n])=>`<button class="b-st b-${k} ${v.st===k?'on':''}" data-st="${k}">${n}</button>`).join('');
+    const pend=id in PEND?'<span class="pend" title="Ainda não enviado">●</span>':'';
+    if(pt===null) return `<div class="rev">${bts}<textarea class="com" placeholder="Comentário (opcional)">${esc(v.s||'')}</textarea>${quem}${pend}</div>`;
+    const val=v.final??v.sug??pt, n=Math.max(2,val.split('\n').length);
+    const est=v.final?'<span class="estado ok">✓ texto revisado salvo</span>':v.sug?'<span class="estado sug">sugestão carregada: revise e salve</span>':'';
+    return `<div class="rev"><div class="rev-topo">${bts}${est}${quem}${pend}</div>
+      <div class="edit"><textarea class="tx" rows="${n}" spellcheck="true" data-orig="${esc(pt)}">${esc(val)}</textarea>
+      <div class="edit-acoes"><button class="salvar">Salvar no Vita PT-BR</button>${v.final?'<button class="desfazer">Voltar ao texto da build</button>':''}<span class="dica">Ctrl+Enter salva</span></div></div>${notas}</div>`;
   }
-  if(!v.st&&!v.s)return '';
-  return `<div class="rev leitura">${v.st?`<span class="selo s-${v.st}">${ST[v.st]}</span>`:''}${v.s?`<div class="sug">${esc(v.s)}</div>`:''}<span class="quem${v.auto?' auto':''}">${v.auto?'pré-revisão automática':esc(nome(v.por||''))+(v.em?' · '+quando(v.em):'')}</span></div>`;
+  if(!v.st&&!v.s&&!v.sug&&!v.final)return '';
+  const txt=v.final?`<div class="sug"><span class="rot-sug">Texto revisado</span>${esc(v.final)}</div>`:v.sug?`<div class="sug"><span class="rot-sug">Sugestão</span>${esc(v.sug)}</div>`:'';
+  return `<div class="rev leitura"><div class="rev-topo">${v.st?`<span class="selo s-${v.st}">${ST[v.st]}</span>`:''}${quem}</div>${txt}${notas}</div>`;
 }
 function cartao(r){
   const c=cols(),cod=$('#mostrar-cod').checked,v=rv(r.id);
   const tags=r.f.map(f=>`<span class="tag f-${f}">${FL[f]}</span>`).join('')+(r.o?`<span class="tag o-${r.o}">${OR[r.o]}</span>`:'');
   let pt=fmt(r.t,cod);
-  if(r.o==='nova'&&r.s&&!cod){const m=pt.match(/^(<span class="fal">.*?<\/span>)?([\s\S]*)$/);pt=(m[1]||'')+diff(r.s,m[2]);}
+  if(v.final&&!cod){const m=pt.match(/^(<span class="fal">.*?<\/span>)?/);pt=(m[1]||'')+esc(v.final)+'<span class="tag-rev" title="Texto revisado salvo; a build atual ainda tem o texto antigo">revisado</span>';}
+  else if(r.o==='nova'&&r.s&&!cod){const m=pt.match(/^(<span class="fal">.*?<\/span>)?([\s\S]*)$/);pt=(m[1]||'')+diff(r.s,m[2]);}
   const cel=(t,cls='')=>`<div class="col ${cls}${t?'':' vazio-c'}">${t||'—'}</div>`;
   let h=`<article class="cartao ${v.st?'st-'+v.st:''}" data-id="${esc(r.id)}"><div class="meta"><code class="id" title="Copiar identificador">${esc(r.a)}</code><span>${esc(r.l)} · pág ${r.p}</span>${tags}</div>`;
   h+=`<div class="cols" style="grid-template-columns:${grid()}">`;
   if(c.j)h+=cel(fmt(r.j,cod));if(c.s)h+=cel(fmt(r.s,cod));if(c.e)h+=cel(fmt(r.e,cod));
-  return h+cel(pt,'pt')+'</div>'+blocoRev(r.id,v)+'</article>';
+  return h+cel(pt,'pt'+(v.final?' editado':''))+'</div>'+blocoRev(r.id,v,editavel(r.t))+'</article>';
 }
 function passa(r){
   const v=rv(r.id);
   if(FILTRO!=='todos'){
     if(FILTRO.startsWith('o:')){if(r.o!==FILTRO.slice(2))return false;}
     else if(FILTRO==='m:sem'){if(v.st)return false;}
-    else if(FILTRO==='m:sug'){if(!(v.s||'').trim())return false;}
+    else if(FILTRO==='m:sug'){if(!(v.s||'').trim()&&!v.sug)return false;}
     else if(FILTRO==='m:auto'){if(!v.auto)return false;}
+    else if(FILTRO==='m:final'){if(!v.final)return false;}
     else if(FILTRO==='m:humano'){if(!v.st||v.auto)return false;}
     else if(FILTRO.startsWith('m:')){if(v.st!==FILTRO.slice(2))return false;}
     else if(FILTRO==='alerta'){if(!r.f.length)return false;}
     else if(!r.f.includes(FILTRO))return false;
   }
-  if(BUSCA){const q=BUSCA.toLowerCase();const t=(limpo(r.j)+' '+limpo(r.s)+' '+limpo(r.e)+' '+limpo(r.t)+' '+r.a+' '+r.l+' '+(v.s||'')).toLowerCase();if(!t.includes(q))return false;}
+  if(BUSCA){const q=BUSCA.toLowerCase();const t=(limpo(r.j)+' '+limpo(r.s)+' '+limpo(r.e)+' '+limpo(r.t)+' '+r.a+' '+r.l+' '+(v.s||'')+' '+(v.sug||'')+' '+(v.final||'')).toLowerCase();if(!t.includes(q))return false;}
   return true;
 }
 function aplicarFiltro(){FILTRADOS=DADOS.filter(passa);MOSTRADOS=0;$('#lista').innerHTML='';mostrar();
@@ -180,12 +192,12 @@ function mostrar(){const fatia=FILTRADOS.slice(MOSTRADOS,MOSTRADOS+80);MOSTRADOS
 function fimLista(){$('#mais').hidden=MOSTRADOS>=FILTRADOS.length;$('#vazio').hidden=FILTRADOS.length>0;
   $('#mais').textContent=`Carregar mais (${(FILTRADOS.length-MOSTRADOS).toLocaleString('pt-BR')} restantes)`;}
 function chips(){
-  const fc={},oc={},sc={ok:0,corrigir:0,duvida:0};let sem=0,sug=0,au=0,hu=0;
-  DADOS.forEach(r=>{r.f.forEach(f=>fc[f]=(fc[f]||0)+1);if(r.o)oc[r.o]=(oc[r.o]||0)+1;const v=rv(r.id);if(v.st)sc[v.st]++;else sem++;if((v.s||'').trim())sug++;if(v.auto)au++;else if(v.st)hu++;});
+  const fc={},oc={},sc={ok:0,corrigir:0,duvida:0};let sem=0,sug=0,au=0,hu=0,fi=0;
+  DADOS.forEach(r=>{r.f.forEach(f=>fc[f]=(fc[f]||0)+1);if(r.o)oc[r.o]=(oc[r.o]||0)+1;const v=rv(r.id);if(v.st)sc[v.st]++;else sem++;if((v.s||'').trim()||v.sug)sug++;if(v.final)fi++;if(v.auto)au++;else if(v.st)hu++;});
   const L=[['todos','Todos',DADOS.length],['alerta','Com alerta',DADOS.filter(r=>r.f.length).length]]
     .concat(Object.keys(FL).filter(f=>fc[f]).map(f=>[f,FL[f],fc[f]]))
     .concat(Object.keys(OR).filter(o=>oc[o]).map(o=>['o:'+o,OR[o],oc[o]]))
-    .concat([['m:sem','Sem revisão',sem],['m:ok','OK',sc.ok],['m:corrigir','Corrigir',sc.corrigir],['m:duvida','Dúvida',sc.duvida],['m:sug','Com sugestão',sug],['m:humano','Revisado por pessoa',hu],['m:auto','Pré-revisão automática',au]]);
+    .concat([['m:sem','Sem revisão',sem],['m:ok','OK',sc.ok],['m:corrigir','Corrigir',sc.corrigir],['m:duvida','Dúvida',sc.duvida],['m:sug','Com sugestão',sug],['m:final','Texto revisado salvo',fi],['m:humano','Revisado por pessoa',hu],['m:auto','Pré-revisão automática',au]]);
   $('#filtros').innerHTML=L.map(([k,n,c],i)=>`${k==='m:sem'?'<span class="sep"></span>':''}<span class="chip ${k===FILTRO?'ativo':''} ${k.startsWith('m:')?'c-'+k.slice(2):''}" data-f="${k}">${n}<span class="c">${c.toLocaleString('pt-BR')}</span></span>`).join('');
 }
 async function abrir(g){
@@ -210,10 +222,10 @@ function csv(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
 async function exportar(tipo){
   const todos={...REMOTO.itens};if(editor())for(const [id,v] of Object.entries(PEND)){if(v.del)delete todos[id];else todos[id]=v;}
   if(tipo==='json')return baixar('revisao_ptbr.json',JSON.stringify(todos,null,1),'application/json');
-  const linhas=[['id','grupo','arquivo','rotulo','pagina','status','sugestao','por','em','en','vita_ptbr'].map(csv).join(',')];
+  const linhas=[['id','grupo','arquivo','rotulo','pagina','status','texto_revisado','sugestao','motivo','nota','por','em','en','vita_ptbr'].map(csv).join(',')];
   for(const g of IDX.grupos){const D=await carregar(g.g);for(const r of D){const v=todos[r.id];if(!v)continue;
-    linhas.push([r.id,g.g,r.a,r.l,r.p,v.st||'',v.s||'',v.por||'',v.em||'',limpo(r.e),limpo(r.t)].map(csv).join(','));}}
-  for(const [id,v] of Object.entries(todos))if(id.startsWith('g:'))linhas.push([id,'graficos',id.slice(2),'','',v.st||'',v.s||'',v.por||'',v.em||'','',''].map(csv).join(','));
+    linhas.push([r.id,g.g,r.a,r.l,r.p,v.st||'',v.final||'',v.sug||'',v.mot||'',v.s||'',v.por||'',v.em||'',limpo(r.e),limpo(r.t)].map(csv).join(','));}}
+  for(const [id,v] of Object.entries(todos))if(id.startsWith('g:'))linhas.push([id,'graficos',id.slice(2),'','',v.st||'','','',v.mot||'',v.s||'',v.por||'',v.em||'','',''].map(csv).join(','));
   baixar('revisao_ptbr.csv','﻿'+linhas.join('\n'),'text/csv');
 }
 function baixar(n,t,tp){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:tp}));a.download=n;a.click();}
@@ -232,7 +244,7 @@ function graficos(){
       <figure><span class="rot">EN</span><img loading="lazy" src="graficos/${g.categoria}/${g.imagem_en}" alt=""></figure>
       <figure><span class="rot pt">PT-BR</span>${g.status==='feito'?`<img loading="lazy" src="graficos/${g.categoria}/${g.alvo_ptbr}" alt="">`:'<span class="st-pendente">pendente</span>'}</figure><span class="lupa">⤢</span></div>
       <div class="inf"><b>${esc(g.descricao)}</b><span class="st-${g.status}">${g.status}</span><br>${esc(g.cpk)} · <code>${esc(g.caminho)}</code><br>${esc(g.dentro_de)} · ${esc(g.tamanho)} · ${esc(g.formato)}</div>
-      ${g.status==='feito'?blocoRev(id,v):''}</article>`;}).join('');
+      ${g.status==='feito'?blocoRev(id,v,null):''}</article>`;}).join('');
 }
 /* ---------- preview de gráficos ---------- */
 let LISTA_G=[],LB={lista:[],i:0,modo:'lado',zoom:false};
@@ -263,8 +275,17 @@ function ligarRev(cont,grupoDe){
     if(!c.querySelector('.pend'))c.querySelector('.rev').insertAdjacentHTML('beforeend','<span class="pend" title="Ainda não enviado">●</span>');
     if(cont.id==='lista')chips();
   });
-  let t={};cont.addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA'||!editor())return;const c=e.target.closest('[data-id]'),id=c.dataset.id;
-    clearTimeout(t[id]);t[id]=setTimeout(()=>{marcar(id,grupoDe(),{s:e.target.value});if(!c.querySelector('.pend'))c.querySelector('.rev').insertAdjacentHTML('beforeend','<span class="pend">●</span>');},500);});
+  const redesenhaCartao=(c,id)=>{const r=DADOS.find(x=>x.id===id);if(r&&cont.id==='lista'){c.outerHTML=cartao(r);chips();}else if(cont.id!=='lista')graficos();};
+  const salvar=(c)=>{const id=c.dataset.id,tx=c.querySelector('textarea.tx');if(!tx)return;
+    const val=tx.value.replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').trim(),orig=tx.dataset.orig;
+    const v=rv(id);if(val===orig){marcar(id,grupoDe(),{final:undefined,st:v.st||'ok'});}else marcar(id,grupoDe(),{final:val,st:'ok'});
+    aviso('Texto revisado salvo. Será enviado ao repositório.','ok',2000);redesenhaCartao(c,id);};
+  cont.addEventListener('click',e=>{if(!editor())return;
+    const s=e.target.closest('.salvar');if(s){salvar(s.closest('[data-id]'));return;}
+    const d=e.target.closest('.desfazer');if(d){const c=d.closest('[data-id]');marcar(c.dataset.id,grupoDe(),{final:undefined});redesenhaCartao(c,c.dataset.id);}});
+  cont.addEventListener('keydown',e=>{if(e.target.matches('textarea.tx')&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();salvar(e.target.closest('[data-id]'));}});
+  let t={};cont.addEventListener('input',e=>{if(!e.target.matches('textarea.com')||!editor())return;const c=e.target.closest('[data-id]'),id=c.dataset.id;
+    clearTimeout(t[id]);t[id]=setTimeout(()=>{marcar(id,grupoDe(),{s:e.target.value});},500);});
 }
 async function init(){
   const tk=sessionStorage.getItem(K_TOKEN)||localStorage.getItem(K_TOKEN);
