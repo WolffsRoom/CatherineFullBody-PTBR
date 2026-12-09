@@ -1,4 +1,4 @@
-{"versao":1,"atualizado":"2026-12-09T19:58:33.347Z","por":"Wolff","total":18700,"itens":{
+{"versao":1,"atualizado":"2026-12-09T23:34:19.486Z","por":"Wolff","total":18701,"itens":{
 "base:event/e001/011/m000.bmd:MSG_000:0:0":{"st":"corrigir","g":"event_m","s":"Sugestão: Humm... Um vinho encorpado é o melhor.\nMotivo: Interjeição em inglês; usar a forma em português.","por":"Wolff","em":"2026-12-09T19:56:54.849Z"},
 "base:event/e001/011/m000.bmd:MSG_001:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e001/011/m000.bmd:MSG_002:0:0":{"st":"ok","g":"event_m","auto":1},
@@ -5665,6 +5665,7 @@
 "db:MF_dbMfZangeQA.ex2b:98":{"st":"ok","g":"database","auto":1},
 "db:MF_dbMfZangeQA.ex2b:99":{"st":"ok","g":"database","auto":1},
 "g:cellphone__cellphone.APK__catherine_keitai01sp2.spd__tex1_PTBR.png":{"st":"duvida","g":"graficos","por":"Wolff","em":"2026-12-09T19:58:25.714Z"},
+"g:field__bg__f091_001.GMD__titlemenu.dds_PTBR.png":{"s":"Tamanh","g":"graficos","por":"Wolff","em":"2026-12-09T23:34:11.832Z"},
 "keyfree:keyfree/message/skillmemo.pac::skillmemo_detail.bmd:DETAIL_000:0:0":{"st":"ok","g":"skillmemo","auto":1},
 "keyfree:keyfree/message/skillmemo.pac::skillmemo_detail.bmd:DETAIL_001:0:0":{"st":"ok","g":"skillmemo","auto":1},
 "keyfree:keyfree/message/skillmemo.pac::skillmemo_detail.bmd:DETAIL_002:0:0":{"st":"ok","g":"skillmemo","auto":1},
