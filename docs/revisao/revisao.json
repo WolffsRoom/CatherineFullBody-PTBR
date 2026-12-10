@@ -1,4 +1,4 @@
-{"versao":1,"atualizado":"2026-12-10T00:36:20.038Z","por":"Wolff","total":19830,"itens":{
+{"versao":1,"atualizado":"2026-12-10T00:36:59.453Z","por":"Wolff","total":19830,"itens":{
 "base:event/e001/011/m000.bmd:MSG_000:0:0":{"st":"ok","g":"event_m","por":"Wolff","em":"2026-12-10T00:28:18.264Z","sug":"Humm... Um vinho encorpado é o melhor.","mot":"interjeição Mm → Humm (guia 3.1)","final":"Humm... Um vinho encorpado é o melhor."},
 "base:event/e001/011/m000.bmd:MSG_001:0:0":{"st":"ok","g":"event_m","final":"Ah, querido...","por":"Wolff","em":"2026-12-10T00:28:54.601Z"},
 "base:event/e001/011/m000.bmd:MSG_002:0:0":{"st":"ok","g":"event_m","final":"Quando o céu noturno se enche de brilho, uma bela história\naguarda por você!","mot":"tira 'glamour' (inglês) e 'adorável história' (calque)","ret":"retradução","por":"Wolff","em":"2026-12-10T00:29:38.623Z"},
@@ -2181,7 +2181,7 @@
 "base:event/e045/030/m000.bmd:MSG_026:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e045/030/m000.bmd:MSG_027:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e045/030/m000.bmd:MSG_028:0:0":{"st":"ok","g":"event_m","auto":1},
-"base:event/e045/030/m000.bmd:MSG_029:0:0":{"st":"ok","g":"event_m","auto":1},
+"base:event/e045/030/m000.bmd:MSG_029:0:0":{"st":"ok","g":"event_m","final":"meu Deus!!!","por":"Wolff","em":"2026-12-10T00:36:51.735Z"},
 "base:event/e045/030/m000.bmd:MSG_030:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e045/040/m000.bmd:MSG_003:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e045/040/m000.bmd:MSG_004:0:0":{"st":"ok","g":"event_m","auto":1},
