@@ -1,4 +1,4 @@
-{"versao":1,"atualizado":"2026-12-10T00:35:20.928Z","por":"Wolff","total":19830,"itens":{
+{"versao":1,"atualizado":"2026-12-10T00:35:57.826Z","por":"Wolff","total":19830,"itens":{
 "base:event/e001/011/m000.bmd:MSG_000:0:0":{"st":"ok","g":"event_m","por":"Wolff","em":"2026-12-10T00:28:18.264Z","sug":"Humm... Um vinho encorpado é o melhor.","mot":"interjeição Mm → Humm (guia 3.1)","final":"Humm... Um vinho encorpado é o melhor."},
 "base:event/e001/011/m000.bmd:MSG_001:0:0":{"st":"ok","g":"event_m","final":"Ah, querido...","por":"Wolff","em":"2026-12-10T00:28:54.601Z"},
 "base:event/e001/011/m000.bmd:MSG_002:0:0":{"st":"ok","g":"event_m","final":"Quando o céu noturno se enche de brilho, uma bela história\naguarda por você!","mot":"tira 'glamour' (inglês) e 'adorável história' (calque)","ret":"retradução","por":"Wolff","em":"2026-12-10T00:29:38.623Z"},
@@ -130,7 +130,7 @@
 "base:event/e005/030/m000.bmd:MSG_000:0:0":{"st":"ok","g":"event_m","auto":1},
 "base:event/e005/030/m000.bmd:MSG_001:0:0":{"st":"ok","g":"event_m","final":"Com licença, senhorita...","mot":"registro formal do Chefe; すみません = com licença","ret":"retradução","por":"Wolff","em":"2026-12-09T23:47:44.000Z"},
 "base:event/e005/030/m000.bmd:MSG_002:0:0":{"st":"ok","g":"event_m","final":"Ah, está com ele? Então, por favor, fique à vontade...","mot":"'vá em frente' é calque; お好きにどうぞ","ret":"retradução","por":"Wolff","em":"2026-12-09T23:47:44.000Z"},
-"base:event/e005/030/m000.bmd:MSG_003:0:0":{"st":"ok","g":"event_m","final":"Ãh, oi, com licença. Se importa se eu sentar aqui?","mot":"Uh → Ãh (guia)","ret":"retradução","por":"Wolff","em":"2026-12-09T23:47:44.000Z"},
+"base:event/e005/030/m000.bmd:MSG_003:0:0":{"st":"ok","g":"event_m","mot":"Uh → Ãh (guia)","ret":"retradução","por":"Wolff","em":"2026-12-10T00:35:50.527Z"},
 "base:event/e009/010/m000.bmd:MSG_000:0:0":{"st":"ok","g":"event_m","final":"Puta merda...! Ai, cara, isso não é bom...","mot":"vírgulas do vocativo","ret":"retradução","por":"Wolff","em":"2026-12-09T23:47:44.000Z"},
 "base:event/e009/010/m000.bmd:MSG_001:0:0":{"st":"ok","g":"event_m","final":"Hum? O que não é bom?","mot":"Hm → Hum (guia)","ret":"retradução","por":"Wolff","em":"2026-12-09T23:47:44.000Z"},
 "base:event/e009/010/m000.bmd:MSG_002:0:0":{"st":"ok","g":"event_m","final":"B-Bem, é...","mot":"Er → É... (guia)","ret":"retradução","por":"Wolff","em":"2026-12-09T23:47:44.000Z"},
