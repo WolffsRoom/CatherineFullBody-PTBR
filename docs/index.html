@@ -62,9 +62,10 @@
         </div>
         <div class="filtros" id="filtros"></div>
         <div class="opcoes">
-          <label><input type="checkbox" id="col-j" checked> JPN</label>
+          <label><input type="checkbox" id="col-j"> JPN</label>
           <label><input type="checkbox" id="col-s" checked> Switch</label>
           <label><input type="checkbox" id="col-e" checked> PS4 EN</label>
+          <label title="Tradução do port de PC (saulob/catherine-full-body-pc), só como referência"><input type="checkbox" id="col-p" checked> PC</label>
           <label><input type="checkbox" id="mostrar-cod"> Códigos de controle</label>
           <label title="Mostra o Vita PT-BR com a fonte do jogo"><input type="checkbox" id="fonte-jogo" checked> Fonte do jogo</label>
           <span class="contador" id="contador"></span>
@@ -86,8 +87,9 @@
     <div class="capa"><img src="assets/capa.jpg" alt=""><div class="capa-txt"><p>Revisão da tradução PT-BR para PS Vita</p></div></div>
     <h2>Como revisar</h2>
     <ol>
-      <li>Escolha uma seção. Cada cartão é uma página de texto do jogo, nas quatro versões lado a lado.</li>
+      <li>Escolha uma seção. Cada cartão é uma página de texto do jogo, com as versões lado a lado. A coluna japonesa fica oculta por padrão; ative em <b>JPN</b> no topo.</li>
       <li>A coluna <b>Vita PT-BR</b> é o texto da build atual. Compare com o <b>PS4 English</b> (base do rePatch) e com o <b>Switch PT-BR</b> (de onde boa parte veio). Palavras diferentes do Switch aparecem destacadas.</li>
+      <li>A coluna <b>PC PT-BR</b> é a tradução do <a href="https://github.com/saulob/catherine-full-body-pc">port de PC</a> feita por saulob, usada <b>só como referência</b>. Ela não leva em conta os limites do Vita; as sugestões tiradas dela foram ajustadas a esses limites e aparecem com o motivo "Fonte PC".</li>
       <li>Quem tem acesso de edição marca cada página como <b>OK</b>, <b>Corrigir</b> ou <b>Dúvida</b>. A caixa abaixo traz o texto revisado: vem preenchida com a sugestão (quando houver) ou com o texto atual. Ajuste e clique em <b>Salvar no Vita PT-BR</b> (ou Ctrl+Enter). O motivo da sugestão aparece em letra pequena, só para leitura.</li>
       <li>O texto salvo aparece na coluna Vita PT-BR com a etiqueta <i>revisado</i> e entra na próxima build. "Voltar ao texto da build" desfaz a edição.</li>
       <li>Todas as páginas passaram por uma <b>pré-revisão automática</b> (comparando japonês, inglês e Switch): interjeições em inglês, texto não traduzido, nomes trocados, números, pontuação, espaços perdidos, falsos cognatos, tamanho do texto e largura da linha. Essas marcações aparecem como <i>pré-revisão automática</i> e devem ser confirmadas por uma pessoa; o filtro "Pré-revisão automática" mostra só elas.</li>

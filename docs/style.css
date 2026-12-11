@@ -89,6 +89,7 @@ h1{font-size:17px;margin:0;letter-spacing:.2px;white-space:nowrap}h1 em{font-sty
 .cols{display:grid;gap:1px;background:var(--ln)}
 .col{background:var(--pn);padding:8px 10px;white-space:pre-wrap;word-break:break-word;font-size:13.5px}
 .col.pt{background:#25121f}
+.col.ref{background:#1a1a26;color:#c9c6dc}
 .col .fal{display:block;font-weight:700;color:var(--rosa2);font-size:12px;margin-bottom:2px}
 .col .cod{color:#7a6a74;font-size:10.5px}
 .col ins{background:#3ecf8e30;text-decoration:none;border-radius:3px;padding:0 1px}

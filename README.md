@@ -184,6 +184,10 @@ Apoie os criadores comprando o jogo original.
 
 - **[Traduções PKG](https://pkgtraducoes.com.br/)**: tradução da versão de Nintendo Switch, fonte dos textos.
 
+### Referência: tradução do port de PC
+
+- **[saulob / catherine-full-body-pc](https://github.com/saulob/catherine-full-body-pc)** (GPL-2.0-or-later): a tradução PT-BR do port de PC aparece no site de revisão como coluna de referência, e algumas sugestões vieram dela, ajustadas aos limites do Vita.
+
 ### Port para PS Vita
 
 - **Wolff's Room**: adaptação para o Vita, tradução dos textos novos, gráficos, ferramentas, site de revisão, testes e empacotamento.
